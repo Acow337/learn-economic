@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>经济机器图解</title>
+<meta name="claude:search" content="中文交互式经济学入门网页：把宏观经济画成一台水箱和水管组成的机器，点任意部件可放大看它的微观结构。读者可以拧利率阀门、跑加息或金融危机、挖比特币区块、移动供需曲线、当央行行长、经营一家奶茶公司看三张财报联动、给股票估值，最后做误区自测。白底、朱红流体、黑色放大面板。也叫宏观微观经济学可视化、经济学模拟器、财报入门。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Sofia+Sans+Condensed:wght@700;800;900&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#17110e,#f8f0ea);--mute:light-dark(#655a54,#b9aba1);
+--line:light-dark(#ddd5cf,#43362e);--soft:light-dark(#f4efeb,#1e1713);
+--fire:light-dark(#ff4a1c,#fb5426);--glow:light-dark(#ffc2b0,#ffb199);--tint:light-dark(#ffd3c6,#6b2a17);
+--sea:light-dark(#1f5fd6,#6695f7);--mist:light-dark(#bed0f4,#2b4273);--fluid:var(--fire);
+--num:"Sofia Sans Condensed","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+--txt:"Instrument Sans","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 var(--txt);overflow-x:clip;text-autospace:normal}
+h1,h2,h3,p,ul,ol,dl,dd,figure,table{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3,button,.btn,output,.num,th{font-family:var(--num)}
+h1{font-size:clamp(35px,5vw,60px);font-weight:900;line-height:1.12;letter-spacing:-.015em}
+h2{font-size:clamp(29px,3.7vw,46px);font-weight:900;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:clamp(21px,2.1vw,27px);font-weight:900;line-height:1.32;text-wrap:balance}
+h1 span,h2 span,h3>span{display:inline-block}
+p{max-width:40em;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--num);font-weight:700;fill:var(--ink)}
+small,.sm{font-size:14px;line-height:1.65;color:var(--mute)}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px;border-radius:6px}
+
+header{display:flex;align-items:center;gap:clamp(14px,3vw,36px);height:60px;padding-inline:max(16px,5vw);background:var(--bg);border-bottom:2.5px solid var(--ink);z-index:9}
+header>a{font:900 21px/1 var(--num);text-decoration:none;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding-inline:10px;font:700 16px/1 var(--num);text-decoration:none;color:var(--mute)}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+nav a[aria-current]{box-shadow:inset 0 -4px var(--fire)}
+@media(min-width:900px){header{position:sticky;top:0}}
+
+.band{padding:clamp(52px,7vw,108px) max(16px,5vw)}
+.in{max-width:1240px;margin-inline:auto}
+.hot{background:var(--fire);--ink:#17110e;--mute:#41180a;--bg:#ff5427;--line:#c9330c;--fluid:#fff;color:var(--ink)}
+.night{color-scheme:dark;background:#17110e;color:var(--ink);--bg:#17110e}
+.soft{background:var(--soft);--bg:var(--soft)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .night{background:#241a15;--bg:#241a15}}
+:root[data-theme=dark] .night{background:#241a15;--bg:#241a15}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center}
+.two.top{align-items:start}
+.wide{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+.stack{display:grid;gap:20px;align-content:start}
+.gap{margin-top:clamp(48px,6vw,88px)}
+.gap>h3+p{margin-top:10px}
+.lead{font-size:clamp(17px,1.45vw,20px)}
+@media(max-width:899px){.two,.wide{grid-template-columns:minmax(0,1fr)}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 16px;border:2.5px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink);font-weight:800;font-size:17px;line-height:1.2;cursor:pointer;text-decoration:none}
+.btn:hover,.btn.on,.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--fire);color:#17110e}
+.btn.main:hover{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.38;cursor:not-allowed;background:transparent;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;justify-self:start;max-width:100%}
+.seg button{min-height:44px;padding:4px 16px;border:0;background:none;color:var(--ink);font-weight:800;font-size:17px;line-height:1.2;cursor:pointer}
+.seg button+button{border-inline-start:2.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sl{display:grid;font-weight:600}
+.sl>span{display:flex;justify-content:space-between;gap:12px;font-size:16px;line-height:1.4}
+.sl output{font-weight:900;font-size:21px;line-height:1.1;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border:2.5px solid var(--ink);border-radius:9px;background:linear-gradient(90deg,var(--fluid) var(--p),transparent var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9.5px;border-radius:50%;background:var(--ink);border:9px solid var(--ink);background-clip:padding-box;background-color:var(--bg)}
+input[type=range]::-moz-range-track{height:11px;border:2.5px solid var(--ink);border-radius:9px;background:linear-gradient(90deg,var(--fluid) var(--p),transparent var(--p))}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--bg);border:9px solid var(--ink)}
+input[type=text]{width:100%;min-height:44px;padding:6px 12px;border:2.5px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);font:600 16px/1.3 var(--txt)}
+.say{border-top:2.5px solid var(--ink);padding-top:14px;min-height:5.6em}
+.st{display:flex;flex-wrap:wrap;gap:16px clamp(24px,4vw,56px)}
+.st div{display:grid;gap:4px}
+.st b{font:900 clamp(38px,4.6vw,62px)/1 var(--num)}
+.st b i{font-style:normal;font-size:.5em;margin-inline-start:.22em}
+.st span{font-size:15px;line-height:1.5;color:var(--mute)}
+.eq{font:800 clamp(18px,1.8vw,23px)/1.5 var(--num)}
+#fmE{display:flex;flex-wrap:wrap;gap:4px 44px;word-break:keep-all}
+@media(max-width:480px){#fmE{font-size:16px}}
+.roe em{font-style:normal;font-size:1.5em;line-height:.8;vertical-align:-.08em;margin-right:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}
+th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1.5px solid var(--line)}
+th{font-weight:800;font-size:18px}
+td.r,th.r{text-align:end;font-variant-numeric:tabular-nums}
+details{margin-top:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 16px/1.3 var(--num);text-decoration:underline;text-underline-offset:4px}
+#tip{position:fixed;z-index:20;pointer-events:none;background:#17110e;color:#fff;border:1.5px solid #fff;border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.5;max-width:260px}
+#tip b{font:800 17px/1.3 var(--num)}
+#tip div{display:flex;gap:8px;align-items:center}
+#tip i{width:14px;height:3px;border-radius:2px;flex:none}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end}
+#machine>.band{padding-block:clamp(22px,2.3vw,34px) clamp(16px,1.6vw,24px)}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px clamp(24px,4vw,60px);align-items:end;margin-top:clamp(14px,1.4vw,20px)}
+.ctl .row{gap:8px}
+.ctl p{font-weight:600;font-size:16px;line-height:1.4;width:100%}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-block:2.5px solid var(--ink)}
+.lens{padding:clamp(20px,2.4vw,36px) max(16px,2.6vw);display:grid;gap:14px;align-content:start}
+.lens h2{font-size:clamp(28px,2.7vw,38px)}
+.lens p{font-size:16px;line-height:1.75}
+#lA{min-height:5.25em}
+#lA b{display:block;font:800 15px/1.6 var(--num);color:var(--glow)}
+@media(max-width:959px){.stage,.hero,.ctl{grid-template-columns:minmax(0,1fr)}.lens{border-top:2.5px solid var(--ink)}#lA{min-height:7em}}
+.mod{cursor:pointer;color:var(--ink)}
+.mod .box{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+.mod text{fill:currentColor}
+.mod:hover .box{stroke-width:5}
+.mod.on{color:var(--bg)}
+.mod.on .box{fill:var(--ink)}
+.mod:focus-visible{outline:none}
+.mod:focus-visible .box{stroke:var(--sea);stroke-width:6}
+.pipe{transition:opacity .4s}
+.dim .pipe:not(.hi){opacity:.32}
+.pipe path{fill:none}
+.pipe path[data-a]{stroke:none}
+
+.terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(18px,2.6vw,40px);margin-top:clamp(28px,3.6vw,52px)}
+.terms li{border-top:2.5px solid var(--ink);padding-top:16px;display:grid;gap:6px;align-content:start}
+.terms svg{height:64px;width:120px;margin-bottom:8px}
+.terms strong{font:900 clamp(22px,2vw,28px)/1.2 var(--num)}
+.terms em{font:800 17px/1.35 var(--num);color:light-dark(#d2330a,#ff8a68)}
+.terms p{font-size:15px;line-height:1.65;color:var(--mute)}
+@media(max-width:899px){.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow{animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.jobs li{border-top:2.5px solid var(--ink);padding-top:14px}
+.jobs strong{display:block;font:900 24px/1.3 var(--num);margin-bottom:6px}
+.jobs p{font-size:16px}
+@media(max-width:699px){.jobs{grid-template-columns:minmax(0,1fr)}}
+
+.towers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:end}
+.tw{display:grid;gap:8px}
+.tw>p{font:800 17px/1.3 var(--num)}
+.tw{align-content:end}
+.tb{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:4px solid var(--ink)}
+.sg{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:12px;border-radius:4px;overflow:hidden;font:800 16px/1.15 var(--num);transition:height .55s cubic-bezier(.3,.9,.3,1),margin .55s;white-space:nowrap}
+.sg b{font-size:20px}
+.sg.tiny{font-size:13px;padding-inline:8px}
+.sg.tiny b{font-size:14px}
+.sg.none{font-size:0;padding:0;border-width:0;box-shadow:none}
+.sg.none b{display:none}
+.k-cash{background:var(--fire);color:#17110e}
+.k-claim{background:var(--tint);color:light-dark(#17110e,#fff)}
+.k-real{background:var(--sea);color:light-dark(#fff,#0c0f18)}
+.k-real2{background:var(--mist);color:light-dark(#17110e,#fff)}
+.k-debt{background:var(--ink);color:var(--bg)}
+.k-own{background:repeating-linear-gradient(135deg,var(--line) 0 6px,var(--soft) 6px 12px);color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}
+.k-hole{background:repeating-linear-gradient(135deg,var(--tint) 0 5px,transparent 5px 12px);border:3px solid var(--fire);color:var(--ink)}
+.k-owed{background:transparent;border:3px dashed var(--fire);color:var(--ink)}
+.k-keep{background:var(--tint);color:light-dark(#17110e,#fff);box-shadow:inset 0 0 0 3px var(--fire)}
+.flash{animation:fl 1.1s ease-out}
+@keyframes fl{0%{filter:none;outline:5px solid var(--glow);outline-offset:-5px}100%{outline:5px solid transparent;outline-offset:-5px}}
+.split{display:flex;height:64px;gap:3px;margin-block:10px}
+.split div{border-radius:4px}
+.rounds{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:4px solid var(--ink)}
+.rounds i{flex:1;background:var(--fire);border-radius:4px 4px 0 0;transition:height .3s}
+
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px);margin-top:26px}
+.chain li{position:relative;border:2.5px solid var(--ink);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+.chain li.bad{border-color:var(--fire);border-style:dashed}
+.chain li+li::before{content:"";position:absolute;inset-inline-end:100%;top:50%;width:clamp(22px,3vw,44px);height:12px;margin-top:-6px;margin-inline-end:2px;border-block:3px solid var(--ink)}
+.chain li.cut::before{border-color:var(--fire);border-style:dashed}
+.chain h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chain h3 span{font:800 15px/1 var(--num);padding:7px 10px;border-radius:7px;background:var(--ink);color:var(--bg)}
+.chain .bad h3 span{background:var(--fire);color:#17110e}
+.chain label{display:grid;gap:4px;font-size:14px;line-height:1.4;color:var(--mute)}
+.chain dl{display:grid;gap:8px;font-size:14px;line-height:1.35}
+.chain dt{color:var(--mute)}
+.chain dd{font:600 15px/1.45 var(--mono);overflow-wrap:anywhere}
+.chain dd u{text-decoration:none;color:var(--glow)}
+@media(max-width:899px){.chain{grid-template-columns:minmax(0,1fr);gap:26px}.chain li+li::before{inset-inline-end:auto;inset-inline-start:50%;top:auto;bottom:100%;width:12px;height:26px;margin:0 0 2px -6px;border-block:0;border-inline:3px solid var(--ink)}}
+
+.spec th:first-child,.spec td:first-child{width:18%;color:var(--mute);font-weight:600;font-size:15px;font-family:var(--txt)}
+@media(max-width:699px){
+.spec thead{display:none}.spec tr{display:grid;padding-block:14px;border-bottom:1.5px solid var(--line)}
+.spec td{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;border:0;padding:4px 0}
+.spec td::before{content:attr(data-l);font:800 16px/1.6 var(--num)}
+.spec td:first-child{width:auto;display:block;font:800 19px/1.4 var(--num);color:var(--ink)}.spec td:first-child::before{content:none}}
+
+.gdp{display:grid;gap:18px}
+.gdp li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 14px;align-items:center}
+.gdp strong{font:800 18px/1.3 var(--num)}
+.gb{display:grid;gap:3px}
+.gb div{display:flex;align-items:center;gap:8px;height:22px}
+.gb i{height:20px;border-radius:0 4px 4px 0;flex:none}
+.gb span{font:800 16px/1 var(--num);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font:700 16px/1.5 var(--num)}
+.key i{display:inline-block;width:16px;height:12px;border-radius:3px;margin-inline-end:7px}
+.key i.l{height:4px;vertical-align:4px;width:20px}
+
+.books{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1.25fr) 48px minmax(0,1fr);margin-top:28px;align-items:stretch}
+.book{display:grid;grid-template-rows:auto auto 1fr;gap:12px;align-content:start}
+.book h3{border-top:2.5px solid var(--ink);padding-top:12px}
+.book>p{font-size:15px;line-height:1.6;color:var(--mute);min-height:4.8em}
+.body{display:flex;flex-direction:column;justify-content:flex-end}
+.link{align-self:end;height:46px;display:grid;place-items:center;position:relative}
+.link::before{content:"";position:absolute;inset:14px 0 14px 9px;border-block:3px solid var(--ink);background:linear-gradient(var(--fire),var(--fire)) center/100% 10px no-repeat}
+.link+.book+.link::before{inset:14px 9px 14px 0}
+.link svg{position:relative;width:18px;height:18px}
+.wf{display:grid;gap:3px}
+.wf div{display:grid;grid-template-columns:5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;height:42px;font:700 16px/1.1 var(--num);border-radius:6px}
+.wf div.sum{border-top:2.5px solid var(--ink);border-radius:0;font-weight:900;height:46px}
+.wf s{position:relative;height:22px;text-decoration:none;display:block}
+.wf s::after{content:"";position:absolute;inset-block:-10px;inset-inline-start:var(--z,0%);width:1.5px;background:var(--line)}
+.wf s i{position:absolute;inset-block:0;border-radius:3px;transition:left .5s,width .5s}
+.wf b{text-align:end;font-size:19px;font-variant-numeric:tabular-nums}
+@media(max-width:959px){.books{grid-template-columns:minmax(0,1fr);gap:34px}.link{display:none}.book>p{min-height:0}}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px clamp(16px,2.4vw,36px);margin-top:24px}
+.acts p{font:800 16px/1.4 var(--num);margin-bottom:8px}
+.acts .row{gap:8px}
+.acts .btn{font-size:16px;padding-inline:12px}
+@media(max-width:899px){.acts{grid-template-columns:minmax(0,1fr)}}
+.news{margin-top:22px;padding:16px 20px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:17px;min-height:5.9em}
+.news p{max-width:60em}
+.news.alarm{background:var(--fire);color:#17110e}
+
+.roe td{padding-block:16px}
+.roe b{font:900 25px/1.1 var(--num);display:block}
+.roe i{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--line);margin-top:8px}
+.roe i.top{background:var(--fire)}
+.roe th span{display:block;font:500 14px/1.5 var(--txt);color:var(--mute)}
+@media(max-width:699px){
+.roe thead{display:none}.roe tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px;padding-block:16px;border-bottom:1.5px solid var(--line)}
+.roe th[scope=row]{grid-column:1/-1;border:0;padding:0 0 6px}.roe td{border:0;padding:0}.roe b{font-size:20px}
+.roe td::before{content:attr(data-l);display:block;font-size:13px;line-height:1.4;color:var(--mute);margin-bottom:4px}}
+
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(28px,3.6vw,52px)}
+.quiz li{border-top:2.5px solid var(--ink);padding-top:18px;display:grid;gap:14px;align-content:start}
+.quiz strong{font:900 clamp(20px,1.9vw,25px)/1.4 var(--num)}
+.quiz p{font-size:16px}
+.quiz .btn{min-width:88px}
+@media(max-width:799px){.quiz{grid-template-columns:minmax(0,1fr)}}
+footer{padding:clamp(40px,5vw,72px) max(16px,5vw)}
+footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,5vw,80px)}
+footer li{font-size:15px;line-height:1.7;padding-block:5px}
+footer h3{margin-bottom:10px}
+@media(max-width:799px){footer .in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a href="#machine">经济机器图解</a>
+<nav aria-label="章节"><a href="#machine">整机</a><a href="#terms">词汇</a><a href="#money">货币</a><a href="#bank">银行造钱</a><a href="#bitcoin">比特币</a><a href="#market">市场</a><a href="#macro">宏观</a><a href="#company">公司财报</a><a href="#stock">股票</a><a href="#check">自测</a></nav>
+</header>
+<main>
+
+<section id="machine">
+<div class="band"><div class="in">
+<div class="hero">
+<h1><span>经济是一台机器，</span><span>钱是里面的水</span></h1>
+<p>1949 年，电气工程师出身的比尔·菲利普斯真的用水箱、水管和阀门造过一台经济模拟机，染成粉红色的水就代表钱。这里沿用他的办法：红色是钱，蓝色是商品和劳动。点机器上任意一个部件，黑色面板会放大它的内部。</p>
+</div>
+<div class="ctl">
+<label class="sl"><span>利率阀门（越往右，借钱越贵）<output id="rateO">3.0%</output></span><input type="range" id="rate" min="0" max="8" step="0.25" value="3"></label>
+<div class="row" id="scs"><p>给机器一次冲击，看它怎样一站一站传下去</p></div>
+</div>
+</div></div>
+<div class="stage">
+<div id="mBox"><svg id="mSvg" role="group" aria-label="宏观经济整机图：家庭和企业是两侧的水箱，中间由商业银行、股票市场、商品市场和政府连接，央行在顶部控制利率阀门"></svg></div>
+<aside class="lens night" id="lens">
+<h2 id="lT">商品市场</h2>
+<p id="lA" aria-live="polite"></p>
+<svg id="lSvg" role="img" aria-label="所选部件的内部结构"></svg>
+<p id="lB"></p>
+<div class="row" id="lCtl" hidden><button class="btn" id="lPrev">上一步</button><button class="btn" id="lPlay">暂停</button><button class="btn" id="lNext">下一步</button><button class="btn" id="lQuit">结束</button></div>
+<div class="row"><a class="btn main" id="lGo" href="#market">动手调这一块</a></div>
+<p class="sm">机器上的数字是以 100 为起点的示意指数，只表示方向，不是预测。</p>
+</aside>
+</div>
+</section>
+
+<section id="terms" class="band"><div class="in">
+<h2><span>这些经济词，</span><span>你在别的课上早就学过</span></h2>
+<ul class="terms">
+<li><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M12 28H108V60H12Z" fill="var(--fire)"/><path d="M12 6V60H108V6" fill="none" stroke="var(--ink)" stroke-width="4"/></svg><strong>存量</strong><em>状态变量 x(t)</em><p>某一刻的水位：存款、债务、公司的资产。</p></li>
+<li><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M6 22H92M6 46H92" stroke="var(--ink)" stroke-width="4"/><path d="M6 34H88" stroke="var(--fire)" stroke-width="16"/><path class="flow" d="M6 34H88" stroke="var(--glow)" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 26"/><path d="M92 14L116 34L92 54Z" fill="var(--ink)"/></svg><strong>流量</strong><em>变化率 dx/dt</em><p>一段时间里流过多少：工资、利润、GDP。</p></li>
+<li><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M6 32H114" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M6 60C14 -14 24 -6 32 30S46 58 54 34S66 18 74 31S86 38 94 32H114" fill="none" stroke="var(--fire)" stroke-width="5" stroke-linecap="round"/></svg><strong>均衡</strong><em>稳态</em><p>买的和卖的一样多，价格不再有理由变化。</p></li>
+<li><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M6 58C36 56 52 10 112 8" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M22 58L86 4" stroke="var(--fire)" stroke-width="5" stroke-linecap="round"/><circle cx="54" cy="31" r="7" fill="var(--fire)" stroke="var(--bg)" stroke-width="2.5"/></svg><strong>边际</strong><em>导数</em><p>在现在的基础上再多做一件，成本和收益各变多少。</p></li>
+<li><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M44 4L76 60" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><path d="M8 20L112 44" stroke="var(--fire)" stroke-width="5" stroke-linecap="round"/></svg><strong>弹性</strong><em>归一化灵敏度</em><p>价格变 1%，需求量变百分之几。</p></li>
+<li><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M6 20H40M80 20H112" stroke="var(--ink)" stroke-width="4"/><rect x="40" y="6" width="40" height="28" rx="4" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M96 20V54H22V26" fill="none" stroke="var(--fire)" stroke-width="5"/><path d="M12 32L22 16L32 32Z" fill="var(--fire)"/></svg><strong>乘数</strong><em>闭环增益 1/(1−β)</em><p>花出去的钱在别人手里转几圈后的总效果。</p></li>
+<li><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="var(--fire)"><path d="M8 4H22V60H8ZM28 17H42V60H28ZM48 27H62V60H48ZM68 35H82V60H68ZM88 41H102V60H88Z"/></g><path d="M4 60H114" stroke="var(--ink)" stroke-width="4"/></svg><strong>折现</strong><em>衰减 1/(1+r)ᵗ</em><p>越远才能拿到的钱，今天越不值钱。</p></li>
+<li><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M10 8H44V58H10Z" fill="var(--fire)"/><path d="M76 8H110V30H76Z" fill="var(--ink)"/><path d="M77.5 34H108.500V56.500H77.5Z" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M52 27H68M52 39H68" stroke="var(--ink)" stroke-width="4"/></svg><strong>会计恒等式</strong><em>守恒律</em><p>资产＝负债＋权益，每记一笔账都必须成立。</p></li>
+</ul>
+</div></section>
+
+<section id="money" class="band hot"><div class="in two">
+<svg id="netS" role="img" aria-label="物物交换是每两种商品之间都连线的网状结构，引入货币后变成所有商品只连向货币的星形结构"></svg>
+<div class="stack">
+<h2><span>没有钱，10 种商品</span><span>就要谈 45 个兑换比例</span></h2>
+<p>奶茶换大米、大米换理发、理发换手机，每两种东西之间都要单独谈一个比例，N 种商品就是 N(N−1)/2 个。有了钱，每种商品只标一个价，网状线路变成星形。</p>
+<div class="seg" id="netM"><button aria-pressed="true" data-v="0">物物交换</button><button aria-pressed="false" data-v="1">用钱交换</button></div>
+<label class="sl"><span>商品种类 <output id="netNo">10 种</output></span><input type="range" id="netN" min="3" max="16" step="1" value="10"></label>
+<div class="st" aria-live="polite"><div><b id="netA">45</b><span>要谈的价格数</span></div><div><b id="netB">11%</b><span>碰到有货的人，对方恰好也要你的货</span></div></div>
+<p class="sm" style="color:var(--mute)">右边的概率假设每人只卖一种东西，并随机想要另外一种，即 1/(N−1)。</p>
+</div>
+</div>
+<div class="in gap">
+<ul class="jobs">
+<li><strong>交换媒介像路由器</strong><p>任何两端都能通过它连上，不必两两直连。</p></li>
+<li><strong>计价单位像统一量纲</strong><p>一杯奶茶和一次理发本来没法比，都换算成元就能比大小、做加减。</p></li>
+<li><strong>价值储藏像电池</strong><p>把今天的劳动存到以后再用。电池会漏电，漏电率就是通胀率。</p></li>
+</ul>
+<h3 style="margin-top:clamp(36px,4vw,60px)">一张纸凭什么值钱</h3>
+<p class="lead" style="margin-top:10px">人民币、美元背后都没有黄金兑付，这种钱叫法定货币。它能流通靠三条：法律规定交税和还债可以用它；央行控制供应，让购买力大致稳定；人人都相信别人也会收。第三条和通信网络一样，用的人越多就越有用。</p>
+</div></section>
+
+<section id="bank" class="band"><div class="in">
+<div class="two top">
+<div class="stack">
+<h2><span>大部分钱，是银行放贷时</span><span>记账记出来的</span></h2>
+<p>银行批给你 10 万元贷款时，并没有从金库里搬钱。它在账上同时写两笔：资产端多一笔“你欠银行 10 万”，负债端多一笔“你账户里有 10 万”。后一笔就是新的钱。等你还款，两笔一起抹掉，这笔钱也就消失了。</p>
+<p>银行不能无限造钱。坏账要用银行自己的资本来赔，国际监管规则要求资本至少占风险资产的 8%，再加缓冲。此外，还得有人愿意按这个利率来借。</p>
+<div class="row" id="bkB"><button class="btn" data-a="lend">放贷 10</button><button class="btn" data-a="repay">客户还款 10</button><button class="btn" data-a="bad">出现坏账 4</button><button class="btn" data-a="raise">股东增资 4</button><button class="btn" data-a="reset">重来</button></div>
+<p class="say" id="bkSay" aria-live="polite">点“放贷 10”，注意左右两根柱子会同时长高。</p>
+</div>
+<div class="stack">
+<div class="st"><div><b id="bkM">92</b><span>存款，也就是流通中的钱</span></div><div><b id="bkR">10.0%</b><span>资本 ÷ 贷款，红线 8%</span></div></div>
+<div class="towers" id="bkT"></div>
+<p class="sm">单位可以当成亿元。为了简单，把贷款的风险权重都算作 100%。</p>
+</div>
+</div>
+<div class="gap">
+<h3>中国的钱里，现金只有 4.2%</h3>
+<div class="split" role="img" aria-label="2026 年 11 月末，流通中现金占 M2 的 4.2%，其余 95.8% 是存款等账户余额"><div style="width:4.2%;background:var(--ink)"></div><div style="width:95.8%;background:var(--fire)"></div></div>
+<p style="max-width:none">2026 年 11 月末，广义货币 M2 共 361.04 万亿元。左边窄窄一条是流通中的现金，15.13 万亿元；右边几乎全是各类存款，也就是银行账本上的数字。</p>
+</div>
+<div class="gap two">
+<div class="stack">
+<h3><span>课本里的货币乘数：</span><span>一个等比数列</span></h3>
+<p>教科书常用另一种讲法。每笔存款留下比例 r 做准备金，其余贷出去，花掉后又被存回银行，再贷、再存。把每一轮加起来：</p>
+<p class="eq">1 + (1−r) + (1−r)² + … = 1/r</p>
+<p>它适合当作理想上限来理解。英格兰银行 2014 年专门撰文说明，现实顺序是先放贷、后找准备金，真正的约束是资本、风险和利率。</p>
+</div>
+<div class="stack">
+<label class="sl"><span>准备金率 r <output id="rrO">10%</output></span><input type="range" id="rr" min="5" max="50" step="1" value="10"></label>
+<div class="rounds" id="rrB" role="img" aria-label="每一轮新增存款依次递减"></div>
+<div class="st"><div><b><output id="rrS">1,000</output><i>元</i></b><span>最初 100 元存款，理论上最多变成</span></div><div><b><output id="rrX">10</output><i>倍</i></b><span>货币乘数 1/r</span></div></div>
+</div>
+</div>
+</div></section>
+
+<section id="bitcoin" class="band night"><div class="in">
+<div class="two top">
+<h2><span>比特币把“谁来记账、</span><span>发多少钱”写进了代码</span></h2>
+<div class="stack"><p>用银行转账，要相信银行的账本。比特币让全球成千上万台电脑各存一份相同的账本，用两条规则代替对机构的信任：想改旧账，必须重新付出巨大的算力；新币的发行时间表写死在代码里，除非绝大多数参与者一起改。</p></div>
+</div>
+<div class="gap" style="margin-top:clamp(36px,4vw,60px)">
+<h3><span>改掉第 1 块里的金额，</span><span>看后面会怎样</span></h3>
+<p>每个区块都包含上一块的哈希，也就是上一块内容的指纹。哈希必须以规定个数的 0 开头才算有效，只能不断更换随机数去碰运气，这就是挖矿。下面用的是真正的 SHA-256。</p>
+<div class="row" style="margin-top:18px"><span>开头要有</span><div class="seg" id="bcD"><button data-v="2" aria-pressed="false">2 个 0</button><button data-v="3" aria-pressed="true">3 个 0</button><button data-v="4" aria-pressed="false">4 个 0</button></div><button class="btn" id="bcAll">把断掉的全部重挖</button></div>
+<ol class="chain" id="chain"></ol>
+<p class="say" id="bcSay" style="margin-top:26px;min-height:0" aria-live="polite"></p>
+</div>
+<div class="gap two top">
+<div class="stack">
+<h3><span>供应增速：比特币逐级减半，</span><span>美元跟着政策走</span></h3>
+<div class="key"><span><i class="l" style="background:var(--ink)"></i>比特币供应</span><span><i class="l" style="background:var(--fire)"></i>美元 M2</span></div>
+<svg id="supS" role="img" aria-label="2013 到 2025 年比特币供应年增速从 14.9% 降到 0.8%，美元 M2 增速在负 2.4% 到 24.5% 之间波动"></svg>
+<p>总量上限 2100 万枚，每 21 万个区块奖励减半一次，2024 年 4 月起每块 3.125 枚。2020 年疫情期间，美联储大幅扩张，美元 M2 一年增加 24.5%；比特币的时间表完全不受影响。</p>
+<details><summary>看原始数字</summary><div class="scroll"><table id="supT"></table></div></details>
+</div>
+<div class="stack">
+<h3><span>同样的冲击，</span><span>闭环和开环反应完全不同</span></h3>
+<div class="key"><span><i class="l" style="background:var(--ink)"></i>比特币式：供应固定</span><span><i class="l" style="background:var(--fire)"></i>法币式：央行调节</span></div>
+<svg id="olS" role="img" aria-label="购买力模拟曲线：法币平稳缓慢下降，比特币随需求剧烈波动"></svg>
+<div class="row" id="olB"><button class="btn" data-a="up">更多人想持有</button><button class="btn" data-a="dn">大家想抛掉</button><button class="btn" data-a="bad" aria-pressed="false">央行失控乱印</button><button class="btn" data-a="re">重跑</button></div>
+<p id="olSay" aria-live="polite"></p>
+</div>
+</div>
+<div class="gap">
+<h3>三种“钱”的参数表</h3>
+<table class="spec" style="margin-top:14px">
+<thead><tr><th></th><th>黄金</th><th>法定货币</th><th>比特币</th></tr></thead>
+<tbody>
+<tr><td>谁决定供应</td><td data-l="黄金">地质条件和开采成本</td><td data-l="法币">央行和商业银行</td><td data-l="比特币">公开代码</td></tr>
+<tr><td>2025 年供应增速</td><td data-l="黄金">约 1.7%</td><td data-l="法币">人民币 M2 8.5%，美元 M2 4.0%</td><td data-l="比特币">0.84%</td></tr>
+<tr><td>谁来验证真假</td><td data-l="黄金">检测成色，慢而且贵</td><td data-l="法币">央行和银行账本</td><td data-l="比特币">每个节点独立验证</td></tr>
+<tr><td>需求变化时</td><td data-l="黄金">供应反应很慢，价格波动</td><td data-l="法币">供应跟着调，物价较稳</td><td data-l="比特币">供应不动，全部变成价格波动：2022 年跌 65%，2023 年涨 154%</td></tr>
+<tr><td>最大的弱点</td><td data-l="黄金">难携带、难分割，不生息</td><td data-l="法币">控制者可能滥发</td><td data-l="比特币">波动大，私钥丢了找不回，没有机构兜底</td></tr>
+</tbody></table>
+<p class="say" style="margin-top:26px;min-height:0;max-width:none">合规提醒：在中国境内，比特币不具有法偿性，虚拟货币兑换、交易撮合、代币发行融资等业务属于非法金融活动（人民银行等八部门 2026 年 2 月通知）。其他国家的规定各不相同。这里只讲原理。</p>
+</div>
+</div></section>
+
+<section id="market" class="band"><div class="in">
+<div class="two top">
+<h2><span>微观：价格是市场</span><span>自己算出来的反馈信号</span></h2>
+<div class="stack"><p>没有人规定奶茶必须卖 12 元。12 元时如果想买的比想卖的多，就有人愿意加价；如果卖不完，就有人降价。价格一直动，直到两边数量相等。写成方程就是一阶系统：</p><p class="eq">dP/dt = k ·（需求量 − 供给量）</p></div>
+</div>
+<div class="two wide top gap" style="margin-top:clamp(28px,3.4vw,48px)">
+<svg id="sdS" role="img" aria-label="奶茶市场的供需曲线，两线交点是均衡价格"></svg>
+<div class="stack">
+<div class="row" id="sdB"><button class="btn" data-a="hot">夏天来了</button><button class="btn" data-a="tea">茶叶减产</button><button class="btn" data-a="cap" aria-pressed="false">限价 9 元</button><button class="btn" data-a="re">恢复</button></div>
+<label class="sl"><span>需求（想买的人）<output id="sdDo">±0</output></span><input type="range" id="sdD" min="-40" max="40" step="2" value="0"></label>
+<label class="sl"><span>供给（想卖的货）<output id="sdSo">±0</output></span><input type="range" id="sdSp" min="-40" max="40" step="2" value="0"></label>
+<label class="sl"><span>买家对价格的敏感度 <output id="sdEo">中等</output></span><input type="range" id="sdE" min="1" max="9" step="0.5" value="4"></label>
+<div class="st" style="gap:12px 32px"><div><b id="sdP">12.0</b><span>价格，元/杯</span></div><div><b id="sdQ">60</b><span>成交，万杯/天</span></div></div>
+<p class="say" id="sdSay" aria-live="polite"></p>
+</div>
+</div>
+<div class="gap two wide top">
+<div class="stack"><svg id="mgS" role="img" aria-label="每多做一百杯带来的利润逐渐变小，最后变成负数"></svg></div>
+<div class="stack">
+<h3><span>一家店该做多少杯？</span><span>做到再多做就要亏为止</span></h3>
+<p>每根柱子是再多做 100 杯能多赚的钱：售价减去这一批的边际成本。越往后越要加班、排队、损耗，成本越来越高。柱子变成负的，就该停手。</p>
+<label class="sl"><span>今天做 <output id="mgO">400 杯</output></span><input type="range" id="mgQ" min="0" max="14" step="1" value="4"></label>
+<div class="row"><button class="btn" id="mgGo">让它自己爬到最优</button></div>
+<div class="st"><div><b id="mgP">0</b><span>当天利润，元（已扣固定房租 1,500）</span></div></div>
+<p class="sm" id="mgSay">这里的售价就是上面市场图里的价格。去上面移动曲线，最优产量会跟着变，这正是供给曲线向上倾斜的原因。房租不影响该做几杯，因为做不做它都一样。</p>
+</div>
+</div>
+</div></section>
+
+<section id="macro" class="band soft"><div class="in">
+<div class="two top">
+<h2><span>宏观：把所有市场加起来，</span><span>再装一个控制器</span></h2>
+<div class="stack"><p>宏观经济学不再问一杯奶茶多少钱，而是问所有东西加起来：总产出、物价总水平、就业。最常用的总产出指标是 GDP，它是流量，只数这一年新做出来的东西，不等于一个国家的全部家当。</p></div>
+</div>
+<div class="gap two top" style="margin-top:clamp(28px,3.4vw,48px)">
+<div class="stack">
+<h3>GDP 按“谁买走的”分成四份</h3>
+<p class="eq">GDP = 居民消费 + 投资 + 政府消费 + 净出口</p>
+<p>中国经济中投资占比接近美国的两倍，美国则主要靠居民消费。美国的净出口是负数，说明它买进的比卖出的多。</p>
+<div class="key"><span><i style="background:var(--fire)"></i>中国</span><span><i style="background:var(--sea)"></i>美国</span></div>
+</div>
+<div><ul class="gdp" id="gdpL"></ul><p class="sm" style="margin-top:14px">占 GDP 的百分比，2024 年，世界银行。</p></div>
+</div>
+<div class="gap">
+<div class="two top"><h3 style="font-size:clamp(24px,2.7vw,36px)"><span>你来当央行行长：</span><span>把通胀稳在 2%</span></h3><p>通胀是被控量，利率是执行器，难点在延迟：今天加息，要过几个季度需求和物价才有反应。拧得太轻压不住，拧得太猛会来回震荡。</p></div>
+<div class="two wide top" style="margin-top:26px">
+<svg id="cbS" role="img" aria-label="通胀、政策利率和产出缺口随时间变化的模拟曲线"></svg>
+<div class="stack">
+<div class="seg" id="cbM"><button data-v="auto" aria-pressed="true">按规则自动调</button><button data-v="man" aria-pressed="false">我自己拧</button></div>
+<label class="sl" id="cbAl"><span>反应系数（通胀每高 1 点，加息几点）<output id="cbAo">1.5</output></span><input type="range" id="cbA" min="0.4" max="5" step="0.1" value="1.5"></label>
+<label class="sl" id="cbIl" hidden><span>政策利率 <output id="cbIo">3.0%</output></span><input type="range" id="cbI" min="0" max="24" step="0.25" value="3"></label>
+<div class="row" id="cbB"><button class="btn" data-a="oil">油价暴涨</button><button class="btn" data-a="dem">需求崩塌</button><button class="btn" data-a="fis">财政刺激</button><button class="btn" data-a="pause">暂停</button><button class="btn" data-a="re">重来</button></div>
+<div class="st"><div><b id="cbSc">0.0</b><span>近 10 年平均偏离目标，百分点，越小越好</span></div></div>
+<p class="say" id="cbSay" aria-live="polite"></p>
+<p class="sm">自动模式用的是泰勒规则：利率 = 3% + 系数 ×（通胀 − 2%）+ 0.5 × 产出缺口。试试把系数调到 0.6，再调到 4，各来一次油价冲击。模型还假设工资和物价易涨难跌，所以通胀低于 1% 后会跌得很慢。</p>
+</div>
+</div>
+</div>
+</div></section>
+
+<section id="company" class="band"><div class="in">
+<div class="two top">
+<h2><span>三张财报，是同一家公司的</span><span>三块仪表</span></h2>
+<div class="stack"><p>“涡轮奶茶”是一家虚构公司，单位是万元。点下面的经营动作，看同一件事怎样同时改动三张表。重点盯住两根管子：期末现金永远流进资产负债表的“现金”，净利润永远流进“留存收益”。</p></div>
+</div>
+<div class="acts" id="fmA"></div>
+<div class="news" id="fmN" aria-live="polite"><p id="fmSay"></p></div>
+<div class="books">
+<div class="book"><h3>现金流量表</h3><p>这段时间真金白银进出了多少。只认到账，不认欠条。</p><div class="body"><div class="wf" id="fmC"></div></div></div>
+<div class="link" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2 1L17 9L2 17Z" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/></svg></div>
+<div class="book"><h3>资产负债表</h3><p>此刻的水位。左边是公司有什么，右边是这些东西归谁，两边永远一样高。</p><div class="body"><div class="towers" id="fmB"></div></div></div>
+<div class="link" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M16 1L1 9L16 17Z" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/></svg></div>
+<div class="book"><h3>利润表</h3><p>这段时间赚了多少。货交出去就算收入，哪怕钱还没收到。</p><div class="body"><div class="wf" id="fmP"></div></div></div>
+</div>
+<p class="eq" id="fmE" style="margin-top:22px;max-width:none"></p>
+<div class="gap">
+<div class="two top"><h3 style="font-size:clamp(24px,2.7vw,36px)"><span>真实样本：蜜雪集团 2025 年，</span><span>每收 100 元，最后留下 17.7 元</span></h3><p>这就是利润表的水管版。大部分钱变成了给加盟商供货的原料和设备成本，剩下的毛利再扣掉销售、管理、研发费用和税。看财报时先找两处：毛利有多宽，费用吃掉多少。图里的数都四舍五入到一位小数，加减可能差 0.1。</p></div>
+<svg id="skS" style="margin-top:30px" role="img" aria-label="蜜雪集团 2025 年利润流向：收入 100，销售成本 68.9，毛利 31.1，其他收入 1.0，费用 9.7，所得税 4.8，净利润 17.7"></svg>
+<details><summary>看原始金额（亿元）</summary><div class="scroll"><table id="skT"></table></div></details>
+</div>
+<div class="gap">
+<div class="two top"><h3 style="font-size:clamp(24px,2.7vw,36px)"><span>ROE：股东每投 100 元，</span><span>一年赚回多少</span></h3><p>净资产收益率可以拆成三级放大器串联：每卖 1 元留下多少利润，每 1 元资产一年做出多少生意，每 1 元本钱撑起多少资产。四家公司靠的是完全不同的那一级，红色条是它在四家里最突出的一项。</p></div>
+<table class="roe" id="roe" style="margin-top:20px"></table>
+<p class="sm" style="margin-top:12px;max-width:none">用年报的全年收入、归母净利润和期末余额计算，所以和公司披露的加权平均口径略有出入。蜜雪在这里是 17.5%，比上图的 17.7 略低，因为归母净利润扣掉了子公司里其他股东的那一份。这里只用来练习读表，不构成投资建议。</p>
+</div>
+</div></section>
+
+<section id="stock" class="band night"><div class="in">
+<div class="two top">
+<h2><span>股票是公司的一小份，</span><span>价格每秒都在重新谈</span></h2>
+<div class="stack"><p>把公司的所有权切成很多等份，每一份就是一股。买一股，等于买下它未来全部利润的一小部分。股价由此刻的买卖决定，价值由未来的现金决定，两者用一根弹簧连着。</p></div>
+</div>
+<div class="gap two" style="margin-top:clamp(36px,4vw,60px)">
+<div class="stack">
+<h3>只有发行新股时，钱才进公司</h3>
+<div class="seg" id="ipM"><button data-v="0" aria-pressed="true">公司发行新股</button><button data-v="1" aria-pressed="false">平时买卖股票</button></div>
+<p id="ipSay" aria-live="polite"></p>
+</div>
+<svg id="ipS" role="img" aria-label="一级市场中投资者的钱流进公司，二级市场中钱只在投资者之间流动"></svg>
+</div>
+<div class="gap two top">
+<div class="stack">
+<h3><span>一股值多少：</span><span>把未来的钱打折再加起来</span></h3>
+<p>假设涡轮奶茶今年每股赚到 1 元现金，先高速增长 10 年，之后每年增长 2%。红柱是每年那笔钱折成今天的价值，全部加起来就是估值。</p>
+<svg id="dcS" role="img" aria-label="未来三十年每股现金的名义金额和折现后的价值"></svg>
+<div class="key"><span><i class="l" style="background:var(--ink)"></i>当年到手的金额</span><span><i style="background:var(--fire)"></i>折成今天的价值</span></div>
+<label class="sl"><span>市场利率（和开头的利率阀门是同一个）<output id="dcRo">3.0%</output></span><input type="range" id="dcR" min="0" max="8" step="0.25" value="3"></label>
+<label class="sl"><span>风险补偿（越不确定，要求越高）<output id="dcEo">5.0%</output></span><input type="range" id="dcE" min="4" max="9" step="0.25" value="5"></label>
+<label class="sl"><span>前 10 年每年增长 <output id="dcGo">10%</output></span><input type="range" id="dcG" min="-5" max="20" step="1" value="10"></label>
+</div>
+<div class="stack">
+<h3>股价从订单簿里撮合出来</h3>
+<p>左边红色是买单，右边蓝色是卖单。最高买价碰到最低卖价就成交，成交价就是屏幕上的股价。虚线是左侧算出来的估值，拖动利率，看价格怎样追过去。</p>
+<svg id="obS" role="img" aria-label="模拟订单簿与股价走势"></svg>
+<div class="row" id="obB"><button class="btn" data-a="good">利好消息</button><button class="btn" data-a="badn">利空消息</button><button class="btn" data-a="dump">大户砸盘</button></div>
+<div class="st"><div><b id="dcV">31.5</b><span>估值，元/股，也就是 <span id="dcPe">31.5</span> 倍市盈率</span></div><div><b id="obP">31.5</b><span>最新成交价，元/股</span></div></div>
+<p class="say" id="dcSay" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section id="check" class="band hot"><div class="in">
+<div class="two top"><h2><span>六句听起来都对的话，</span><span>有几句是错的？</span></h2><p class="lead" id="qzS" aria-live="polite">先自己判断，再看解释。答错的那几句，正好告诉你该回看哪一节。</p></div>
+<ul class="quiz" id="quiz"></ul>
+</div></section>
+</main>
+
+<footer class="night"><div class="in">
+<div><h3>数据来源</h3><ul>
+<li>人民币 M2、M0：<a href="https://finance.ifeng.com/c/8yqt5SAVzER">人民银行 2026 年 11 月金融统计数据（凤凰网转载）</a>；2025 年 M2 增速：<a href="https://finance.sina.com.cn/roll/2026-01-15/doc-inhhmhtp6072488.shtml">新浪财经</a></li>
+<li>美元 M2：<a href="https://fred.stlouisfed.org/series/M2SL">美联储 FRED，M2SL</a>，12 月同比</li>
+<li>比特币供应与年度价格：<a href="https://www.blockchain.com/explorer/charts/total-bitcoins">blockchain.com</a>；挖矿难度：<a href="https://mempool.space/">mempool.space</a></li>
+<li>黄金存量：<a href="https://www.gold.org/goldhub/data/how-much-gold">世界黄金协会</a>，按 2024 年末 216,265 吨、2025 年末 219,891 吨推算</li>
+<li>GDP 构成：<a href="https://data.worldbank.org/indicator/NE.CON.PRVT.ZS">世界银行</a></li>
+<li>蜜雪集团：<a href="https://stockn.xueqiu.com/02097/20260324509403.pdf">2025 年度业绩公告</a></li>
+<li>贵州茅台：<a href="https://www.moutaichina.com/mtgf/articleFileDir/2026-04/17/1b9fae59825c41bf9a776892a00565f7.pdf">2025 年年度报告</a>；招商银行：<a href="https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-3/2026-03-28/12032890.PDF">2025 年度报告摘要</a></li>
+<li>Costco：<a href="https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Operating-Results/default.aspx">2026 财年业绩</a>，截至 2026 年 8 月 30 日</li>
+<li>银行资本要求：<a href="https://www.bis.org/fsi/fsisummaries/b3_capital.htm">国际清算银行</a>；虚拟货币监管：<a href="https://www.pbc.gov.cn/tiaofasi/144941/3581332/2026020619591971323/index.html">人民银行等八部门通知</a></li>
+<li>菲利普斯机器：<a href="https://en.wikipedia.org/wiki/Phillips_Machine">维基百科</a></li>
+</ul></div>
+<div><h3>接着往下学</h3><ul>
+<li>打开一家你常光顾的公司的年报，先找合并利润表、资产负债表和现金流量表这三页。A 股在<a href="https://www.cninfo.com.cn/">巨潮资讯网</a>，港股在<a href="https://www.hkexnews.hk/index_c.htm">披露易</a>。</li>
+<li>想弄懂银行造钱：英格兰银行的短文 <a href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy">Money creation in the modern economy</a>。</li>
+<li>想弄懂比特币：中本聪的九页论文 <a href="https://bitcoin.org/bitcoin.pdf">Bitcoin: A Peer-to-Peer Electronic Cash System</a>。</li>
+<li>想系统学一遍：曼昆《经济学原理》，微观和宏观各一册。</li>
+</ul>
+<h3 style="margin-top:28px">关于这些模型</h3>
+<p style="font-size:15px">机器、市场、央行、订单簿和估值都是为了看清机制而做的简化模型，参数是挑选过的，不能拿来预测现实或做投资决定。标注了来源的数字才是真实数据。</p>
+</div>
+</div></footer>
+<div id="tip" hidden></div>
+<script>
+// 公共工具：SVG 绘制、动画循环、提示框、状态保存
+{
+const NS='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,a={},p,x)=>{const n=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)n.setAttribute(k,a[k]);if(x!=null)n.textContent=x;if(p)p.append(n);return n};
+const set=(n,a)=>{for(const k in a)n.setAttribute(k,a[k]);return n};
+const txt=(n,s)=>{if(n.textContent!==s)n.textContent=s};
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t;
+const to=(c,t,k,dt)=>calm||Math.abs(t-c)<1e-4?t:c+(t-c)*(1-Math.exp(-k*dt));
+const num=(v,d=0)=>v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/^-(?=[0.]+$)/,'').replace('-','−');
+
+const loops=[];let last=performance.now(),T=0;
+const seen=new IntersectionObserver(es=>{for(const e of es)for(const l of loops)if(l.n===e.target)l.on=e.isIntersecting},{rootMargin:'60px'});
+const loop=(n,f)=>{const l={n,f,on:false};loops.push(l);seen.observe(n);return l};
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;if(!calm)T+=dt;
+  for(const l of loops)if(l.on&&!l.dead)try{l.f(dt,T)}catch(e){l.dead=true;console.error(e)}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+// 宽度变化时重画
+const sized=(n,f)=>{let w=0;const ro=new ResizeObserver(()=>{const c=Math.round(n.clientWidth);if(c>140&&c!==w){w=c;f(c)}});ro.observe(n)};
+const halo='paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round';
+const canvas=(svg,W,H)=>{svg.replaceChildren();set(svg,{viewBox:`0 0 ${W} ${H}`});svg.style.height=H+'px'};
+
+// 坐标轴：返回比例尺
+const axes=(svg,o)=>{
+  const {l,r,t,b,x0,x1,y0,y1}=o,X=v=>l+(v-x0)/(x1-x0)*(r-l),Y=v=>b-(v-y0)/(y1-y0)*(b-t);
+  for(const v of o.yt||[]){el('path',{d:`M${l} ${Y(v)}H${r}`,stroke:'var(--line)','stroke-width':v===0?2:1},svg);el('text',{x:l-8,y:Y(v)+5,'text-anchor':'end','font-size':14,style:'fill:var(--mute)'},svg,o.fy?o.fy(v):v)}
+  for(const v of o.xt||[])el('text',{x:X(v),y:b+22,'text-anchor':'middle','font-size':14,style:'fill:var(--mute)'},svg,o.fx?o.fx(v):v);
+  return{X,Y}};
+const line=(a,X,Y)=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+
+const tip=$('#tip');
+const showTip=(x,y,head,rows)=>{
+  tip.replaceChildren();const h=document.createElement('b');h.textContent=head;tip.append(h);
+  for(const [c,s] of rows){const d=document.createElement('div');if(c){const i=document.createElement('i');i.style.background=c;d.append(i)}d.append(s);tip.append(d)}
+  tip.hidden=false;const w=tip.offsetWidth,hh=tip.offsetHeight;
+  tip.style.left=clamp(x+14,8,innerWidth-w-8)+'px';tip.style.top=clamp(y-hh-14,8,innerHeight-hh-8)+'px'};
+const hideTip=()=>{tip.hidden=true};
+addEventListener('scroll',hideTip,{passive:true});
+
+// 滑块：填充色跟随数值
+const paint=r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');
+const slide=(id,f)=>{const r=$('#'+id),g=()=>{paint(r);f(+r.value)};r.addEventListener('input',g);g();return{r,set(v){r.value=v;g()}}};
+const seg=(id,f)=>{const s=$('#'+id),pick=v=>{for(const b of $$('button',s))b.setAttribute('aria-pressed',b.dataset.v===String(v));f(String(v))};s.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.v)});return pick};
+
+// 全站共享的利率：机器阀门、股票估值用的是同一个数
+const subs=[];const rate={v:3,on:f=>subs.push(f),set(v,src){rate.v=v;for(const f of subs)f(v,src)}};
+const keep={};
+window.E={$,$$,el,set,txt,halo,clamp,mix,to,num,loop,sized,canvas,axes,line,showTip,hideTip,paint,slide,seg,rate,keep,calm};
+
+const links=$$('nav a'),spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')},{rootMargin:'-30% 0px -65%'});
+for(const s of $$('main>section'))spy.observe(s);
+}
+</script>
+<script>
+// 主图：宏观整机 + 局部放大 + 冲击剧本
+{
+const {$,$$,el,set,txt,clamp,mix,to,loop,sized,canvas,rate,keep,calm}=E;
+const base={rate:3,loan:1,conf:1,hh:.56,firm:.56,cons:1,wage:1,gov:1,tr:1,infl:2,stock:100,btc:100,exp:1,cost:0};
+const M={...base},T={...base},svg=$('#mSvg'),box=$('#mBox'),lens=$('#lens'),ls=$('#lSvg');
+let sel='goods',N={},P=[],tick=[],W=0,H=0,cone=null,cp=null,lt=null,hist=Array(70).fill(100),hc=0,lit=[];
+
+const INFO={
+cb:['央行','整台机器的控制器。它通常不直接给人发钱，而是调节利率这个阀门，影响大家愿意借多少钱。','内部是一个负反馈回路：拿实际通胀和 2% 的目标比较，高了就加息，低了就降息。','macro','去当一次央行行长'],
+bank:['商业银行','钱的放大器。流通中的钱大多是存款，而存款多半是银行放贷时记出来的。','放一笔贷款，资产端多一笔债权，负债端同时多一笔存款，两根柱子永远一样高。','bank','动手放几笔贷款'],
+stock:['股票市场','把家庭的储蓄接到企业，同时给每家上市公司标一个实时价格。','内部是一台撮合机：最高的买价碰到最低的卖价就成交一笔，成交价就是股价。','stock','看订单簿怎样撮合'],
+goods:['商品市场','家庭的消费从这里流进企业，商品从反方向流出来。把所有商品的价格放在一起平均，就是物价水平。','内部是两条曲线：越便宜买家买得越多，越贵卖家卖得越多，交点就是价格。','market','动手移动曲线'],
+gov:['政府','从两边收税，再通过采购和补贴把钱送回去。花得比收得多时，差额靠发国债借来。','政府多花 1 元，会变成别人的收入，别人再花掉一部分。假设每次花掉六成，总效果是 2.5 元；现实中漏到税收和进口里的更多，乘数通常小得多。','macro','看 GDP 由谁买单'],
+hh:['家庭','左侧的水箱。从企业拿到工资，花掉一部分，其余存起来、拿去投资或者交税。','每个人都在做边际比较：第一杯奶茶很值，第四杯就不值那个价了。把所有人的选择加总，就是需求曲线。','market','看需求曲线怎么用'],
+firm:['企业','右侧的水箱。卖出商品收到钱，再付原料、工资、利息和税。','收入一层层往下扣，最后剩下的才是净利润。这条瀑布就是利润表。','company','自己经营一家公司'],
+btc:['比特币','旁边一个封死的水箱。总量上限 2100 万枚，央行的阀门管不到它。','约每 10 分钟多一个区块，奖励 3.125 枚新币，大约四年减半一次。想买的人变多时水量不会变，只有价格会动。','bitcoin','亲手挖一个区块'],
+world:['国外','出口让外面的钱流进来，进口让钱流出去，两者之差叫净出口，是 GDP 的一部分。','两种货币之间也有一个市场，那里的价格叫汇率。本币变便宜，出口更好卖，进口变得更贵。','macro','看净出口占多大比重']};
+
+const SC={
+hike:{n:'央行加息',init:{infl:4.6,cons:1.2,wage:1.1},s:[
+['cb','通胀 4.6%，远高于 2% 的目标。央行把利率从 3% 拧到 5.5%。',{rate:5.5},['base']],
+['bank','贷款跟着变贵，来借钱的人少了，随贷款一起诞生的新存款也就少了。',{loan:.42},['loan','dep']],
+['firm','企业推迟开新店、买设备；旧贷款的利息还吃掉一块利润。',{firm:.43,conf:.7},['loan','cap','rev']],
+['hh','招聘变少，工资涨得慢，房贷更贵，家庭开始少花多存。',{wage:.76,cons:.78,hh:.46},['wage','cons']],
+['goods','需求曲线往左移，商家不敢再涨价，通胀降下来。',{infl:2.2},['cons','rev','gd1','gd2']],
+['stock','未来的利润要按更高的利率打折，同一家公司的股票现在不值原来那么多。',{stock:80,btc:85},['inv','cap']],
+['cb','误差接近零，央行停手，甚至开始降息。这一圈在现实里往往要走一年以上。',{rate:4.25,loan:.7},['base']]]},
+ease:{n:'降息放水',init:{infl:.6,cons:.74,wage:.8,loan:.6,hh:.46,firm:.45},s:[
+['cb','经济偏冷，通胀只有 0.6%。央行把利率降到 1%，还可以买入债券，把钱直接注入银行体系。',{rate:1},['base']],
+['bank','借钱便宜了，企业和买房的人都来贷款，新存款成批出现。',{loan:1.5},['loan','dep']],
+['firm','以前不划算的项目现在能赚钱了，企业扩产、招人。',{firm:.68,conf:1.35,wage:1.15},['loan','wage']],
+['hh','收入和信心都回来了，家庭开始多消费。',{cons:1.25,hh:.66},['wage','cons']],
+['stock','存银行利息太低，钱去找更高的回报，股票估值被抬高。',{stock:128},['inv','cap']],
+['btc','也有钱流向比特币。它的水箱没有阀门，供应不会变多，涌进来的钱只能推高价格。',{btc:165},['btc']],
+['goods','如果放出的水超过了经济的产能，多出来的钱就变成涨价。',{infl:3.9},['cons','rev']]]},
+oil:{n:'油价暴涨',init:{},s:[
+['world','进口原油突然贵了一大截，买同样多的货，要多付很多钱给国外。',{exp:.6},['exp']],
+['firm','运输和原料成本上升，利润被压薄，有的店开始减产。',{firm:.44,cost:.55},['rev']],
+['goods','供给曲线往左移：价格上升，成交量反而下降。',{infl:5.2,cons:.86,cost:1},['cons','rev','gd1','gd2']],
+['hh','工资没变，东西贵了，同样的钱买到的更少。',{hh:.45},['wage','cons']],
+['cb','央行两难：加息能压通胀，但产出会更差；不加息，涨价预期可能扎根。',{rate:4.5},['base']],
+['stock','利润下降，利率上升，两个因素同时压低股价。',{stock:77},['inv','cap']]]},
+bust:{n:'银行出事',init:{},s:[
+['bank','一批贷款收不回来，损失先吃掉银行自己的资本。',{loan:.65},['loan']],
+['bank','资本不够了，银行只能停止放贷，甚至催收旧贷款。这叫信贷紧缩。',{loan:.18},['loan','dep']],
+['firm','本来能赚钱的企业也借不到周转资金，现金一断就会倒闭。',{firm:.34,conf:.4},['loan','cap']],
+['hh','失业增加，大家捂紧钱包。',{wage:.58,cons:.6,hh:.4},['wage','cons']],
+['stock','所有人同时想卖，买单变薄，股价快速下跌。比特币这时也常常一起跌。',{stock:58,btc:55},['inv','cap','btc']],
+['cb','央行把利率降到接近 0，并充当最后贷款人，借钱给有偿付能力的银行。',{rate:.25},['base']],
+['gov','利率到底了仍然没人敢借，就轮到政府多花钱，把需求顶起来。',{gov:1.6,tr:1.55,cons:.86,wage:.8},['tr','buy']]]}};
+
+/* 整机。左右并排时，机器至少和右侧面板一样高 */
+const beside=()=>lens.offsetTop<=box.offsetTop+20;
+const need=()=>beside()?lens.lastElementChild.offsetTop+lens.lastElementChild.offsetHeight-lens.offsetTop+parseFloat(getComputedStyle(lens).paddingBottom)+($('#lCtl').hidden?58:0):0;
+function build(w){
+  W=w;P=[];tick=[];
+  const n=w<600,tw=n?Math.round(w*.185):Math.round(clamp(w*.18,110,200)),mw=n?Math.round(w*.345):Math.round(clamp(w*.29,196,260)),mh=n?60:80,top=n?14:22,g0=n?31:37,nd=need(),gp=g0+clamp((nd-(top+5*mh+4*g0+84))/4,0,14),mx=(w-mw)/2,mr=mx+mw,Y=i=>top+i*(mh+gp),sw=n?Math.round(w*.255):Math.round(clamp(w*.27,162,180)),pw=n?9:14,fs=n?13:16,of=n?15:20;
+  H=Math.max(Y(4)+mh+(n?64:84),nd);canvas(svg,w,H);
+  const m=(i)=>({x:mx,y:Y(i),w:mw,h:mh}),tt=Y(1)-(n?6:8);
+  N={cb:m(0),bank:m(1),stock:m(2),goods:m(3),gov:m(4),btc:{x:n?8:22,y:Y(0),w:sw,h:mh},world:{x:w-(n?8:22)-sw,y:Y(0),w:sw,h:mh}};
+  const plw=n?tw-12:Math.min(112,tw-26),plh=n?34:50,ply=Y(3)+mh/2-plh/2;
+  N.hh={x:(tw-plw)/2,y:ply,w:plw,h:plh};N.firm={x:w-tw+(tw-plw)/2,y:ply,w:plw,h:plh};
+  const gv=el('g',{},svg),gt=el('g',{},svg),gp_=el('g',{id:'mP'},svg);cone=el('path',{fill:'var(--ink)','fill-opacity':.09,'pointer-events':'none'},svg);const gm=el('g',{},svg);
+
+  // 水箱
+  for(const k of['hh','firm']){
+    const x=k==='hh'?0:w-tw,g=el('g',{class:'mod',tabindex:0,role:'button','data-k':k,'aria-label':INFO[k][0]+'，放大内部结构'},gt);
+    const b=el('path',{fill:'var(--glow)'},g),f=el('path',{fill:'var(--fire)'},g),wx=k==='hh'?tw:x;
+    el('path',{d:`M${wx} ${tt}V${H}`,stroke:'var(--ink)','stroke-width':5},g);
+    el('path',{d:k==='hh'?`M${wx-4} ${tt}h16`:`M${wx+4} ${tt}h-16`,stroke:'var(--ink)','stroke-width':5},g);
+    for(let i=1;i<10;i++){const y=mix(H,tt,i/10),s=(i%5?8:15)*(k==='hh'?-1:1);el('path',{d:`M${wx} ${y}h${s}`,stroke:'var(--ink)','stroke-width':2.5},g)}
+    const q=N[k];el('rect',{x:q.x,y:q.y,width:q.w,height:q.h,rx:8,class:'box'},g);
+    el('text',{x:q.x+q.w/2,y:q.y+q.h/2+(n?7:10),'text-anchor':'middle','font-size':n?19:29,style:'font-weight:900'},g,INFO[k][0]);
+    const wave=(y,a,ph)=>{let d=`M${x} ${H}`;for(let i=0;i<=8;i++){const u=i/8;d+=`L${x+u*tw} ${(y+Math.sin(u*5+ph)*a+Math.sin(u*9-ph*1.4)*a*.4).toFixed(1)}`}return d+`L${x+tw} ${H}Z`};
+    tick.push((dt,t)=>{const y=mix(H,tt,M[k]);b.setAttribute('d',wave(y-5,n?3:5,t*1.7+2));f.setAttribute('d',wave(y,n?3:5,t*2.1))})}
+
+  // 管道
+  const pipe=(id,x0,y0,x1,y1,label,val,goods,into=gp_)=>{
+    const tk=into===gv,yb=Math.min(y0,y1),g=el('g',{class:'pipe'+(lit.includes(id)?' hi':''),'data-p':id},into),hz=y0===y1,s=hz?Math.sign(x1-x0):Math.sign(y1-y0),d=`M${x0} ${y0}L${x1} ${y1}`;let f=null;
+    if(goods)el('path',{d,stroke:'var(--sea)','stroke-width':2},g);
+    else{el('path',{d,stroke:'var(--ink)','stroke-width':pw+5},g);el('path',{d,stroke:'var(--bg)','stroke-width':pw},g);f=el('path',{d,stroke:'var(--fire)','stroke-width':pw*.6},g)}
+    const cr=pw*.8,b=el('path',goods?{d,stroke:'var(--sea)','stroke-width':cr,'stroke-dasharray':`${cr} ${cr*1.3}`}:{d,stroke:'var(--glow)','stroke-width':pw*.34,'stroke-linecap':'round','stroke-dasharray':`.1 ${pw*1.5}`},g);
+    if(!goods)for(const q of[0,1]){const x=q?x1:x0,y=q?y1:y0,k=(q?-1:1)*s,h=pw+13;el('rect',hz?{x:k>0?x:x-5,y:y-h/2,width:5,height:h,fill:'var(--ink)'}:{x:x-h/2,y:k>0?y:y-5,width:h,height:5,fill:'var(--ink)'},g)}
+    const a=pw*.62,ax=hz?x1-s*(goods?a:pw*1.35):x1,ay=hz?y1:tk?yb+pw*1.9:y1-s*pw*1.25;
+    el('path',{'data-a':1,style:`fill:var(--${goods?'sea':'ink'})`,d:hz?`M${ax-s*a} ${ay-a}L${ax+s*a} ${ay}L${ax-s*a} ${ay+a}Z`:`M${ax-a} ${ay-s*a}L${ax} ${ay+s*a}L${ax+a} ${ay-s*a}Z`},g);
+    if(label)el('text',{x:hz?(x0+x1)/2:x0+pw+(n?2:4),y:hz?y0-pw/2-(n?5:7):tk?yb+gp+(n?14:22):(y0+y1)/2+5,'text-anchor':hz?'middle':'start','font-size':fs},g,label);
+    const L=goods?cr*2.3:pw*1.5+.1;let ph=0;
+    P.push(dt=>{const v=val();if(!calm)ph=(ph+dt*(n?20:32)*(.25+v))%L;b.setAttribute('stroke-dashoffset',(-ph).toFixed(2));if(f)f.setAttribute('stroke-width',(pw*clamp(v*.62,.12,1)).toFixed(2))})};
+  const mid=i=>Y(i)+mh/2,xr=w-tw,cx=w/2;
+  pipe('dep',tw,mid(1),mx,mid(1),'存款',()=>.2+M.loan*.65);
+  pipe('loan',mr,mid(1),xr,mid(1),'贷款',()=>M.loan);
+  pipe('inv',tw,mid(2)-of,mx,mid(2)-of,n?'投资':'投资买股',()=>M.stock/100*M.conf*.8);
+  pipe('cap',mr,mid(2)-of,xr,mid(2)-of,'融资',()=>M.conf*.75);
+  pipe('dv2',xr,mid(2)+of,mr,mid(2)+of,'分红',()=>M.firm*1.1);
+  pipe('dv1',mx,mid(2)+of,tw,mid(2)+of,'分红',()=>M.firm*1.1);
+  pipe('cons',tw,mid(3)-of,mx,mid(3)-of,'消费',()=>M.cons*1.15);
+  pipe('rev',mr,mid(3)-of,xr,mid(3)-of,'收入',()=>M.cons*1.15);
+  pipe('gd2',xr,mid(3)+of,mr,mid(3)+of,'商品',()=>M.cons,1);
+  pipe('gd1',mx,mid(3)+of,tw,mid(3)+of,'商品',()=>M.cons,1);
+  pipe('tx1',tw,mid(4)-of,mx,mid(4)-of,'税',()=>M.wage*.7);
+  pipe('tx2',xr,mid(4)-of,mr,mid(4)-of,'税',()=>M.cons*.7);
+  pipe('tr',mx,mid(4)+of,tw,mid(4)+of,'补贴',()=>M.tr*.65);
+  pipe('buy',mr,mid(4)+of,xr,mid(4)+of,'采购',()=>M.gov*.75);
+  const yw=H-(n?20:27);
+  pipe('wage',xr,yw,tw,yw,'',()=>M.wage*1.1);
+  el('text',{x:cx,y:yw-pw/2-(n?6:9),'text-anchor':'middle','font-size':fs},gp_.lastChild,'工资（人们用劳动换来）');
+  pipe('base',cx,Y(0)+mh,cx,Y(1),'',()=>1.5-M.rate*.16);
+  const bx=tw*(n?.31:.36),by=mix(H,tt,.3),wx=w-tw*(n?.72:.64);
+  pipe('btc',bx,by,bx,Y(0)+mh,'买币',()=>.35+M.btc/220,0,gv);
+  pipe('exp',wx,Y(0)+mh,wx,by,'出口',()=>M.exp*.8,0,gv);
+
+  // 利率阀门
+  const vy=Y(0)+mh+gp/2,va=n?9:12,vg=el('g',{class:'pipe hi'},gp_);
+  el('path',{'data-a':1,d:`M${cx-va} ${vy-va}H${cx+va}L${cx-va} ${vy+va}H${cx+va}Z`,style:'fill:var(--bg);stroke:var(--ink);stroke-width:3;stroke-linejoin:round'},vg);
+  const hx=cx+va*2.7;el('path',{d:`M${cx} ${vy}H${hx}`,stroke:'var(--ink)','stroke-width':3.5},vg);
+  const wh=el('g',{},vg);el('circle',{r:va*.95,style:'fill:var(--bg);stroke:var(--ink);stroke-width:3.5'},wh);el('path',{d:`M${-va*.9} 0H${va*.9}M0 ${-va*.9}V${va*.9}`,stroke:'var(--ink)','stroke-width':2.5},wh);
+  el('text',{x:hx+va+6,y:vy+5,'font-size':fs},vg,'利率阀门');
+  tick.push(()=>wh.setAttribute('transform',`translate(${hx} ${vy}) rotate(${M.rate*60})`));
+
+  // 部件
+  const val={cb:()=>`利率 ${M.rate.toFixed(1)}%`,bank:()=>`贷款 ${Math.round(M.loan*100)}`,stock:()=>`指数 ${Math.round(hist.at(-1))}`,goods:()=>`通胀 ${M.infl.toFixed(1)}%`,gov:()=>`支出 ${Math.round((M.gov+M.tr)*50)}`,btc:()=>`价格 ${Math.round(M.btc)}`,world:()=>`出口 ${Math.round(M.exp*100)}`};
+  for(const k in val){
+    const q=N[k],side=k==='btc'||k==='world',g=el('g',{class:'mod',tabindex:0,role:'button','data-k':k,'aria-label':INFO[k][0]+'，放大内部结构'},gm);
+    el('rect',{x:q.x,y:q.y,width:q.w,height:q.h,rx:n?9:12,class:'box'},g);
+    const px=q.x+(n?10:16);
+    el('text',{x:px,y:q.y+(n?26:34),'font-size':n?16:22,style:'font-weight:900'},g,INFO[k][0]);
+    const v=el('text',{x:px,y:q.y+(n?47:60),'font-size':n?14:17},g,'');
+    const iw=n?32:58,ih=n?30:44;
+    if(!n||!side)tick.push(MINI[k](el('g',{fill:'none',stroke:'currentColor','stroke-width':n?2:2.8,'stroke-linejoin':'round','stroke-linecap':'round',transform:`translate(${q.x+q.w-iw-(n?9:16)} ${q.y+(q.h-ih)/2})`},g),iw,ih));
+    tick.push(()=>txt(v,val[k]()))}
+  pick(sel)}
+
+/* 部件上的小图，和放大图用同一份状态 */
+const MINI={
+cb(g,w,h){el('path',{d:`M2 ${h*.86}A${w/2-2} ${w/2-2} 0 0 1 ${w-2} ${h*.86}`},g);const p=el('path',{stroke:'var(--fire)'},g);return()=>{const a=Math.PI*(1-clamp(M.rate/8,0,1));p.setAttribute('d',`M${w/2} ${h*.86}L${w/2+Math.cos(a)*w*.36} ${h*.86-Math.sin(a)*w*.36}`)}},
+bank(g,w,h){const a=el('rect',{x:w*.08,width:w*.36,fill:'currentColor'},g),b=el('rect',{x:w*.56,width:w*.36,fill:'var(--fire)'},g);return()=>{const q=h*clamp(.35+M.loan*.36,.2,.98);for(const r of[a,b])set(r,{y:h-q,height:q})}},
+stock(g,w,h){const p=el('path',{stroke:'var(--fire)'},g);el('path',{d:`M1 1V${h-1}H${w-1}`},g);return()=>p.setAttribute('d',hist.filter((_,i)=>i%5===4).map((v,i)=>(i?'L':'M')+(4+i/13*(w-6)).toFixed(1)+' '+clamp(h*.5-(v-100)/60*h*.45,2,h-3).toFixed(1)).join(''))},
+goods(g,w,h){const d=el('path',{stroke:'var(--fire)'},g),s=el('path',{stroke:'var(--sea)'},g);el('path',{d:`M1 1V${h-1}H${w-1}`},g);const c=el('circle',{r:w*.075,fill:'currentColor',stroke:'none'},g);return()=>{const a=(M.cons-1)*w*.5,k=M.cost*w*.22;d.setAttribute('d',`M${w*.16+a} ${h*.08}L${w*.86+a} ${h*.84}`);s.setAttribute('d',`M${w*.16-k} ${h*.84}L${w*.86-k} ${h*.08}`);set(c,{cx:w*.51+(a-k)/2,cy:h*.46-(a+k)/2*(h*.76)/(w*.7)})}},
+gov(g,w,h){const a=el('path',{stroke:'var(--fire)'},g);el('path',{d:`M2 ${h*.36}L${w/2} ${h*.06}L${w-2} ${h*.36}ZM${w*.18} ${h*.48}V${h*.8}M${w*.5} ${h*.48}V${h*.8}M${w*.82} ${h*.48}V${h*.8}`},g);return()=>a.setAttribute('d',`M2 ${h*.94}H${2+(w-4)*clamp((M.gov+M.tr)/3.3,.1,1)}`)},
+btc(g,w,h){for(const i of[0,1,2])el('rect',{x:w*(.02+i*.36),y:h*.34,width:w*.24,height:w*.24},g);el('path',{d:`M${w*.26} ${h*.34+w*.12}H${w*.38}M${w*.62} ${h*.34+w*.12}H${w*.74}`,stroke:'var(--fire)'},g);return()=>{}},
+world(g,w,h){const r=h*.44;el('circle',{cx:w/2,cy:h/2,r},g);el('ellipse',{cx:w/2,cy:h/2,rx:r*.42,ry:r},g);el('path',{d:`M${w/2-r} ${h/2}H${w/2+r}`,stroke:'var(--sea)'},g);return()=>{}}};
+
+/* 放大图 */
+const t_=(p,x,y,s,z=15,a='start',f)=>el('text',{x,y,'font-size':z,'text-anchor':a,style:f?`fill:${f}`:null},p,s);
+const ln=(p,d,c='var(--ink)',w=3,da)=>el('path',{d,fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':da},p);
+const LENS={
+goods(s,w,h){
+  const l=16,b=h-26,r=w-12,t=14,X=q=>l+q/124*(r-l),Yp=p=>b-(p-2)/22*(b-t);
+  ln(s,`M${l} ${t}V${b}H${r}`);t_(s,l+8,t+10,'价格',14,'start','var(--mute)');t_(s,r,b+20,'数量',14,'end','var(--mute)');
+  const gd=ln(s,'','var(--line)',3),D=ln(s,'','var(--fire)',6),S=ln(s,'','var(--sea)',6),g=ln(s,'','var(--ink)',2,'5 6'),dt_=t_(s,0,0,'需求',17),st=t_(s,0,0,'供给',17),pt=t_(s,l+8,0,'',19),c=el('circle',{r:9,fill:'var(--ink)',stroke:'var(--bg)','stroke-width':3},s);
+  const pts=(f)=>{const a=[];for(let p=3;p<=22;p+=.5){const q=f(p);if(q>=4&&q<=118)a.push([X(q),Yp(p)])}return a},pd=a=>a.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+  gd.setAttribute('d',pd(pts(p=>108-4*p)));
+  return()=>{const d=(M.cons-1)*76,k=-M.cost*34,p=(120+d-k)/10,q=108-4*p+d,a=pts(p=>108-4*p+d),z=pts(p=>6*p-12+k);D.setAttribute('d',pd(a));S.setAttribute('d',pd(z));
+    set(c,{cx:X(q),cy:Yp(p)});g.setAttribute('d',`M${l} ${Yp(p)}H${X(q)}V${b}`);const lo=a.find(v=>v[0]<=r-46)||a.at(-1),hi=z.at(-1);set(dt_,{x:lo[0]+11,y:lo[1]-8});set(st,{x:hi[0]-15,y:hi[1],'text-anchor':'end'});pt.setAttribute('y',Yp(p)-9);txt(pt,p.toFixed(1)+' 元')}},
+cb(s,w,h){
+  const y0=h*.36,y1=h*.82,a=w*.13,b1=w*.3,b2=w*.47,c1=w*.68,c2=w*.87,r=w-10;
+  const d=`M${a} ${y0}H${r}V${y1}H${a}Z`,p=ln(s,d,'var(--mute)',4);
+  for(const [x,y,n,g] of[[b1,y0,'央行',b2-b1],[c1,y0,'经济',c2-c1]]){el('rect',{x,y:y-25,width:g,height:50,rx:9,fill:'var(--bg)',stroke:'var(--ink)','stroke-width':3},s);t_(s,x+g/2,y+7,n,19,'middle')}
+  const dots=[0,1,2,3].map(()=>el('circle',{r:7,fill:'var(--fire)'},s));
+  el('circle',{cx:a,cy:y0,r:17,fill:'var(--bg)',stroke:'var(--ink)','stroke-width':3},s);t_(s,a,y0+7,'−',22,'middle');
+  t_(s,a,y0-30,'目标 2%',15,'middle');const e=t_(s,a+24,y0+44,'',15),i=t_(s,(b2+c1)/2,y0-13,'',18,'middle'),q=t_(s,(a+r)/2,y1-13,'',18,'middle');t_(s,(c1+c2)/2,y0+44,'反应要等几个季度',14,'middle','var(--mute)');
+  const L=2*(r-a)+2*(y1-y0);
+  return(dt,t)=>{dots.forEach((c,k)=>{const o=p.getPointAtLength((t*70+k*L/4)%L);const x=o.x,y=o.y,hid=y<y0+2&&((x>b1-4&&x<b2+4)||(x>c1-4&&x<c2+4)||x<a+18);set(c,{cx:x,cy:y,opacity:hid?0:1})});
+    const er=M.infl-2;txt(e,`误差 ${er>=0?'+':'−'}${Math.abs(er).toFixed(1)}`);txt(i,M.rate.toFixed(1)+'%');txt(q,`实际通胀 ${M.infl.toFixed(1)}%`)}},
+bank(s,w,h){
+  const b=h-30,tw=w*.3,x1=w*.12,x2=w*.58,A=[];
+  const mk=(x,f,n,c)=>{const r=el('rect',{x,width:tw,rx:4,fill:f},s),k=t_(s,x+10,0,n,17,'start',c);return{r,k}};
+  const res=mk(x1,'var(--tint)','准备金','var(--ink)'),loan=mk(x1,'var(--ink)','贷款','var(--bg)'),own=mk(x2,'var(--mute)','资本','var(--bg)'),dep=mk(x2,'var(--fire)','存款','#17110e'),n1=mk(x1,'var(--glow)','新贷款','#17110e'),n2=mk(x2,'var(--glow)','新存款','#17110e');
+  ln(s,`M${x1-14} ${b}H${x2+tw+14}`);t_(s,x1+tw/2,b+22,'银行有什么',15,'middle','var(--mute)');t_(s,x2+tw/2,b+22,'银行欠谁的',15,'middle','var(--mute)');t_(s,(x1+tw+x2)/2,b-46,'=',34,'middle');
+  const put=(o,y,hh)=>{set(o.r,{y,height:Math.max(0,hh-3)});set(o.k,{y:y+hh/2+4,opacity:hh>22?1:0})};
+  return(dt,t)=>{const u=h/270,L=(46+62*M.loan)*u,q=t%2.6,nb=(12+22*M.loan)*u*clamp(q/.5,0,1)*(1-clamp((q-2.1)/.5,0,1));
+    put(res,b-36*u,36*u);put(loan,b-36*u-L,L);put(own,b-28*u,28*u);put(dep,b-36*u-L,L+8*u);const dr=(1-clamp(q/.5,0,1))*30;put(n1,b-36*u-L-nb-dr,nb);put(n2,b-36*u-L-nb-dr,nb)}},
+stock(s,w,h){
+  const yT=h*.44,n=6,rh=(h-yT-18)/n,p=ln(s,'','var(--fire)',4),dot=el('circle',{r:7,fill:'var(--fire)',stroke:'var(--bg)','stroke-width':2.5},s),pt=t_(s,0,0,'',19,'end'),B=[],A=[],sz=Array.from({length:n*2},()=>.3+Math.random()*.6);
+  for(let i=0;i<n;i++){const y=yT+22+i*rh;B.push(el('rect',{y,height:rh-4,rx:3,fill:'var(--fire)'},s));A.push(el('rect',{y,height:rh-4,rx:3,fill:'var(--sea)'},s))}
+  t_(s,0,yT+12,'买单，出价从高到低',14,'start','var(--mute)');t_(s,w,yT+12,'卖单，要价从低到高',14,'end','var(--mute)');
+  return dt=>{p.setAttribute('d',hist.map((v,i)=>(i?'L':'M')+(i/69*(w-14)).toFixed(1)+' '+clamp(yT*.52-(v-100)/50*yT*.42,6,yT-12).toFixed(1)).join(''));const v=hist.at(-1),y=clamp(yT*.52-(v-100)/50*yT*.42,6,yT-12);set(dot,{cx:w-14,cy:y});set(pt,{x:w-26,y:y<30?y+26:y-12});txt(pt,'指数 '+Math.round(v));
+    for(let i=0;i<n*2;i++)sz[i]=clamp(sz[i]+(calm?0:(Math.random()-.5)*dt*2.4),.18,1);const bias=clamp(M.stock/100,.45,1.4);
+    for(let i=0;i<n;i++){const bw=(w/2-5)*clamp(sz[i]*bias*(1-i*.05),.06,1),aw=(w/2-5)*clamp(sz[n+i]*(1.75-bias)*(1-i*.05),.06,1);set(B[i],{x:w/2-3-bw,width:bw});set(A[i],{x:w/2+3,width:aw})}}},
+gov(s,w,h){
+  const n=7,b=h-32,bw=(w-6*(n-1))/n,R=[];for(let i=0;i<n;i++){const x=i*(bw+6);R.push([el('rect',{x,width:bw,rx:4,fill:i?'var(--fire)':'var(--ink)'},s),t_(s,x+bw/2,0,Math.pow(.6,i).toFixed(2),16,'middle')]);t_(s,x+bw/2,b+22,i?`第${i}手`:'政府',14,'middle','var(--mute)')}
+  ln(s,`M0 ${b}H${w}`);const q=t_(s,w,24,'',22,'end');
+  return(dt,t)=>{const c=calm?99:(t%6.5)*1.7;let sum=0;R.forEach(([r,k],i)=>{const u=clamp(c-i,0,1),hh=(b-50)*Math.pow(.6,i)*M.gov/1.6*u+(u?2:0);sum+=Math.pow(.6,i)*u;set(r,{y:b-hh,height:hh});set(k,{y:b-hh-8,opacity:u>.9?1:0})});txt(q,`累计 ${sum.toFixed(2)} 元`)}},
+hh(s,w,h){
+  const V=[22,17,13.5,10,7,5],n=6,b=h-32,g=8,bw=(w-g*(n-1))/n,Yv=v=>b-v/24*(b-20),R=V.map((v,i)=>{const x=i*(bw+g),r=el('rect',{x:x+1.5,width:bw-3,y:Yv(v),height:b-Yv(v),rx:4,stroke:'var(--fire)','stroke-width':3},s);t_(s,x+bw/2,b+22,`第${i+1}杯`,14,'middle','var(--mute)');return r});
+  ln(s,`M0 ${b}H${w}`);const pl=ln(s,'','var(--ink)',3,'7 6'),pt=t_(s,w,0,'',18,'end'),bt=t_(s,w,24,'',22,'end');
+  return()=>{const p=12*(1+(M.infl-2)*.09),k=V.filter(v=>v>=p).length;R.forEach((r,i)=>r.setAttribute('fill',V[i]>=p?'var(--fire)':'transparent'));pl.setAttribute('d',`M0 ${Yv(p)}H${w}`);pt.setAttribute('y',Yv(p)-9);txt(pt,`价格 ${p.toFixed(1)} 元`);txt(bt,`买 ${k} 杯`)}},
+firm(s,w,h){
+  const L=['收入','原料','工资','利息','税','净利润'],n=6,b=h-32,g=6,bw=(w-g*(n-1))/n,R=L.map((k,i)=>{const x=i*(bw+g);t_(s,x+bw/2,b+22,k,14,'middle','var(--mute)');return[el('rect',{x,width:bw,rx:4},s),t_(s,x+bw/2,0,'',17,'middle')]});ln(s,`M0 ${b}H${w}`);
+  return()=>{const f=Math.round,rev=f(100*M.cons),mat=f(42*M.cons*(1+.45*M.cost)),wg=f(30*(.4+.6*M.wage)),it=f(8/3*M.rate),pre=rev-mat-wg-it,tax=f(Math.max(0,pre*.25)),net=pre-tax,k=(b-30)/140;let top=rev;
+    [rev,mat,wg,it,tax,net].forEach((v,i)=>{const[r,c]=R[i];let y,hh;if(i===0||i===5){y=b-Math.max(0,v)*k;hh=Math.abs(v)*k}else{y=b-Math.max(top,0)*k;hh=Math.max(0,Math.min(v,Math.max(top,0)))*k;top-=v}
+      set(r,{y,height:Math.max(2,hh),fill:i===0?'var(--ink)':i===5?'var(--fire)':'var(--mute)'});c.setAttribute('y',y-8);txt(c,(i&&i<5?'−':v<0?'−':'')+Math.abs(Math.round(v)))})}},
+btc(s,w,h){
+  const y=h*.1,z=Math.min(w*.2,78),cp_=el('clipPath',{id:'lbc'},el('defs',{},s)),g=el('g',{'clip-path':'url(#lbc)'},s),step=z*1.45,n=Math.ceil(w/step)+2,B=[];for(let i=0;i<n;i++){const q=el('g',{},g);ln(q,`M${-step+z} ${z/2}H0`,'var(--fire)',6);el('rect',{width:z,height:z,rx:8,fill:'var(--bg)',stroke:'var(--ink)','stroke-width':3},q);B.push([q,t_(q,z/2,z*.42,'区块',14,'middle','var(--mute)'),t_(q,z/2,z*.76,'',16,'middle')])}
+  el('rect',{x:0,y:0,width:w,height:y+z+4},cp_);const yb=h*.66,bh=34;el('rect',{x:2,y:yb,width:w-4,height:bh,rx:8,fill:'none',stroke:'var(--ink)','stroke-width':3},s);el('rect',{x:6,y:yb+4,width:(w-12)*.959,height:bh-8,rx:4,fill:'var(--fire)'},s);
+  t_(s,0,yb-12,'已发行约 2013 万枚',16);t_(s,w,yb-12,'上限 2100 万',16,'end');t_(s,w,yb+bh+24,'剩下的 4% 要挖一百多年',14,'end','var(--mute)');
+  return(dt,t)=>{const u=t/3.2,k=Math.floor(u),f=clamp((u-k)*3.5,0,1);B.forEach(([q,,c],i)=>{q.setAttribute('transform',`translate(${(w-z-4-(i-1)*step-(f)*step+ (0)).toFixed(1)} ${y})`);txt(c,'+3.125')});if(B[0])B[0][0].setAttribute('opacity',f)}},
+world(s,w,h){
+  const y=[h*.26,h*.72],g=[];t_(s,0,18,'国内',17);t_(s,w,18,'国外',17,'end');
+  const lane=(yy,n,d1,v)=>{t_(s,w/2,yy-27,n,17,'middle');const a=ln(s,d1?`M0 ${yy-8}H${w}`:`M${w} ${yy-8}H0`,'var(--sea)',10,'10 13'),b0=ln(s,`M0 ${yy+12}H${w}`,'var(--ink)',17),b=ln(s,`M0 ${yy+12}H${w}`,'var(--fire)',11),c=ln(s,d1?`M${w} ${yy+12}H0`:`M0 ${yy+12}H${w}`,'var(--glow)',4.5,'.1 23');a.setAttribute('stroke-linecap','butt');b0.setAttribute('stroke-linecap','butt');b.setAttribute('stroke-linecap','butt');g.push([a,c,b,v])};
+  lane(y[0],'出口：货出去，钱进来',1,()=>M.exp);lane(y[1],'进口：货进来，钱出去',0,()=>.8+M.cost*.5);
+  let p=0;return dt=>{if(!calm)p+=dt*40;for(const[a,c,b,v]of g){a.setAttribute('stroke-dashoffset',-p%23);c.setAttribute('stroke-dashoffset',-p%23.1);b.setAttribute('stroke-width',clamp(v()*9,2,13))}}}};
+
+function drawLens(){const w=ls.clientWidth;if(!w)return;const h=w<420?232:Math.min(300,w*.56);canvas(ls,w,h);lt=LENS[sel](ls,w,h);lt(0,E.t||0)}
+function coneTo(){const q=N[sel],below=lens.offsetTop>box.offsetTop+20;return below?[q.x,q.y+q.h,0,H,W,H,q.x+q.w,q.y+q.h]:[q.x+q.w,q.y,W,0,W,H,q.x+q.w,q.y+q.h]}
+function pick(k){
+  sel=k;for(const g of $$('.mod',svg))g.classList.toggle('on',g.dataset.k===k),g.setAttribute('aria-pressed',g.dataset.k===k);
+  const i=INFO[k];txt($('#lT'),i[0]);txt($('#lB'),i[2]);const go=$('#lGo');go.hash=i[3];txt(go,i[4]);
+  if(!sc)txt($('#lA'),i[1]);if(!cp)cp=coneTo();drawLens()}
+/* 上下排列时，放大镜快要掉出屏幕就把机器顶上去，两者才能同时看到 */
+const show=()=>{if(innerWidth<960&&lens.getBoundingClientRect().top>innerHeight*.74)box.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})};
+svg.addEventListener('click',e=>{const g=e.target.closest('.mod');if(g){stop();pick(g.dataset.k);show()}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.mod');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stop();pick(g.dataset.k);show()}});
+
+/* 剧本 */
+let sc=null,si=0,wait=0,play=false;
+const row=$('#scs');for(const k in SC){const b=document.createElement('button');b.className='btn';b.dataset.s=k;b.textContent=SC[k].n;row.append(b)}
+row.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;start(b.dataset.s);if(innerWidth<960)box.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})});
+function start(k){sc=SC[k];Object.assign(T,base,sc.init);for(const b of $$('button',row))b.setAttribute('aria-pressed',b.dataset.s===k);$('#lCtl').hidden=false;play=!calm;go(0)}
+function go(i){
+  si=clamp(i,0,sc.s.length-1);wait=0;Object.assign(T,base,sc.init);for(let j=0;j<=si;j++)Object.assign(T,sc.s[j][2]);
+  const[k,c,,hi]=sc.s[si],a=$('#lA'),b=document.createElement('b');b.textContent=`${sc.n}，第 ${si+1} 步，共 ${sc.s.length} 步`;a.replaceChildren(b,c);
+  lit=hi;svg.classList.add('dim');for(const g of $$('[data-p]',svg))g.classList.toggle('hi',hi.includes(g.dataset.p));
+  if(si===sc.s.length-1)play=false;ctl();rate.set(T.rate,'sc');pick(k)}
+function ctl(){txt($('#lPlay'),play?'暂停':si===sc.s.length-1?'再放一遍':'继续');$('#lPrev').disabled=si===0;$('#lNext').disabled=si===sc.s.length-1}
+function stop(){if(!sc)return;sc=null;lit=[];play=false;$('#lCtl').hidden=true;svg.classList.remove('dim');for(const b of $$('button',row))b.setAttribute('aria-pressed',false);txt($('#lA'),INFO[sel][1])}
+$('#lPrev').onclick=()=>{play=false;go(si-1)};$('#lNext').onclick=()=>{play=false;go(si+1)};$('#lQuit').onclick=()=>{stop();rate.set(3,'sc');Object.assign(T,base)};
+$('#lPlay').onclick=()=>{if(si===sc.s.length-1){play=true;go(0)}else{play=!play;wait=0;ctl()}};
+
+/* 利率阀门：不跑剧本时，各处按稳态关系响应 */
+const R=$('#rate');R.addEventListener('input',()=>{stop();rate.set(+R.value,'valve')});
+rate.on((v,src)=>{R.value=v;E.paint(R);txt($('#rateO'),v.toFixed(v*4%2?2:1)+'%');if(src==='sc')return;const x=v-3;
+  Object.assign(T,base,{rate:v,loan:clamp(1-.17*x,.16,1.55),conf:1-.09*x,hh:.56-.028*x,firm:.56-.035*x,cons:1-.065*x,wage:1-.06*x,infl:2-.55*x,stock:100*(1-.07*x),btc:100*(1-.08*x),gov:1,tr:1})});
+
+const run=(dt,t)=>{E.t=t;for(const k in base)M[k]=to(M[k],T[k],1.5,dt);
+  hc+=dt;if(hc>.09||calm){hc=0;hist.push(M.stock*(1+(calm?0:Math.sin(t*2.3)*.012+Math.sin(t*5.1)*.009+(Math.random()-.5)*.016)));hist.shift()}
+  for(const f of P)f(dt);for(const f of tick)f(dt,t);
+  if(cp){const q=coneTo();cp=cp.map((v,i)=>to(v,q[i],7,dt));cone.setAttribute('d',`M${cp[0]} ${cp[1]}L${cp[2]} ${cp[3]}L${cp[4]} ${cp[5]}L${cp[6]} ${cp[7]}Z`)}
+  if(play&&(wait+=dt)>5.6)go(si+1)};
+loop($('.stage'),(dt,t)=>{run(dt,t);if(lt)lt(dt,t)});
+sized(box,build);sized(ls,drawLens);
+const fit=new ResizeObserver(()=>{if(W&&need()>H+2)build(W)});for(const id of['lT','lA','lSvg','lB','lCtl'])fit.observe($('#'+id));
+rate.set(3,'valve');
+keep.machine={get:()=>({sel,sc:sc?Object.keys(SC).find(k=>SC[k]===sc):null,si}),set(d){if(d.sc&&SC[d.sc]){start(d.sc);play=false;go(d.si)}else if(INFO[d.sel])pick(d.sel)}};
+}
+</script>
+<script>
+// 为什么需要钱：网状 → 星形
+{
+const {$,el,set,txt,mix,to,loop,sized,canvas,slide,seg,keep,calm}=E;
+const G=['奶茶','大米','手机','衣服','理发','图书','单车','电影','苹果','球鞋','药品','车票','鸡蛋','耳机','雨伞','肥皂'],s=$('#netS');
+let n=10,mode=0,u=0,W=0,H=0,pos=[],edges=[],hub,ht,toks=[];
+function build(w){
+  W=w;H=Math.min(w,540);canvas(s,W,H);const cx=W/2,cy=H/2,R=H/2-30,r=W<420?22:27;edges=[];toks=[];
+  pos=Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2-Math.PI/2;return[cx+Math.cos(a)*R,cy+Math.sin(a)*R]});
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)edges.push([el('path',{fill:'none',stroke:'var(--ink)','stroke-width':1.8},s),i,j]);
+  hub=el('circle',{cx,cy,fill:'#fff',stroke:'var(--ink)','stroke-width':4},s);ht=el('text',{x:cx,y:cy,'text-anchor':'middle','dominant-baseline':'central',style:'font-weight:900'},s,'钱');
+  for(let k=0;k<4;k++)toks.push({c:el('circle',{r:7,fill:'#fff',stroke:'var(--ink)','stroke-width':2.5},s),p:k/4,i:k%n,j:(k+2)%n});
+  pos.forEach(([x,y],i)=>{el('circle',{cx:x,cy:y,r,fill:'var(--ink)'},s);el('text',{x,y:y+1,'text-anchor':'middle','dominant-baseline':'central','font-size':W<420?15:18,style:'fill:#fff'},s,G[i])});
+  draw()}
+function draw(){
+  const cx=W/2,cy=H/2;for(const[e,i,j]of edges){const a=pos[i],b=pos[j];e.setAttribute('d',`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${mix((a[0]+b[0])/2,cx,u).toFixed(1)} ${mix((a[1]+b[1])/2,cy,u).toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`)}
+  const r=(W<420?36:48)*u;hub.setAttribute('r',r);hub.setAttribute('opacity',u>.02?1:0);ht.setAttribute('font-size',r*1.05);ht.setAttribute('opacity',u>.1?1:0)}
+function stat(){txt($('#netA'),String(mode?n:n*(n-1)/2));txt($('#netB'),mode?'100%':Math.round(100/(n-1))+'%');txt($('#netNo'),n+' 种')}
+slide('netN',v=>{n=v;stat();if(W)build(W)});
+const pickM=seg('netM',v=>{mode=+v;stat()});
+loop(s,dt=>{if(!hub)return;const o=u;u=to(u,mode,3.2,dt);if(o!==u)draw();
+  for(const t of toks){if(!calm)t.p+=dt*.55;if(t.p>1){t.p=0;t.i=Math.random()*n|0;t.j=(t.i+1+(Math.random()*(n-1)|0))%n}
+    const a=pos[t.i%n],b=pos[t.j%n];if(!a||!b)continue;const m=[mix((a[0]+b[0])/2,W/2,u),mix((a[1]+b[1])/2,H/2,u)],q=t.p<.5?[a,m,t.p*2]:[m,b,t.p*2-1];set(t.c,{cx:mix(q[0][0],q[1][0],q[2]),cy:mix(q[0][1],q[1][1],q[2])})}});
+sized(s,build);
+keep.net={get:()=>({n,mode}),set(d){$('#netN').value=d.n;$('#netN').dispatchEvent(new Event('input'));pickM(d.mode)}};
+}
+</script>
+<script>
+// 银行：贷款创造存款；以及公用的“柱子”组件
+{
+const {$,$$,txt,slide,keep}=E;
+E.tower=(host,title,px)=>{
+  const d=document.createElement('div'),t=document.createElement('div'),p=document.createElement('p'),S={};d.className='tw';t.className='tb';host.style.minHeight=px+36+'px';p.textContent=title;d.append(p,t);host.append(d);
+  return(list,scale)=>{for(const [id,cls,name,v] of list){let o=S[id];if(!o){const n=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');n.append(a,b);t.append(n);o=S[id]={n,a,b,v:null}}
+    const h=v>0?Math.max(1,v*scale-3):0;o.n.className=`sg ${cls}${h<32?' tiny':''}${h<19?' none':''}`;o.n.setAttribute('aria-hidden',!(v>0));o.n.style.height=h+'px';o.n.style.marginTop=h?'3px':0;txt(o.a,name);txt(o.b,E.num(v));
+    if(o.v!==null&&o.v!==v){void o.n.offsetWidth;o.n.classList.add('flash')}o.v=v}}};
+const B0={loan:80,res:20,dep:92,own:8};let b={...B0};
+const L=E.tower($('#bkT'),'有什么：资产',356),R=E.tower($('#bkT'),'欠谁的：负债＋资本',356);
+const say=s=>txt($('#bkSay'),s),ratio=()=>b.own/b.loan;
+function draw(){
+  const tot=b.loan+b.res,k=Math.min(2.9,350/tot);
+  L([['loan','k-debt','贷款',b.loan],['res','k-claim','准备金',b.res]],k);R([['dep','k-cash','存款',b.dep],['own','k-own','资本',Math.max(0,b.own)]],k);
+  txt($('#bkM'),E.num(b.dep));txt($('#bkR'),(ratio()*100).toFixed(1)+'%');$('#bkR').style.color=ratio()<.08-1e-9?'var(--fire)':'';
+  $('[data-a=repay]',$('#bkB')).disabled=b.loan<20||b.dep<20;$('[data-a=bad]',$('#bkB')).disabled=b.own<=0;$('[data-a=lend]',$('#bkB')).disabled=b.own<=0}
+const ACT={
+lend(){if(b.own/(b.loan+10)<.08-1e-9)return say(`资本只有 ${b.own}，按 8% 的红线最多支撑 ${E.num(b.own/.08)} 的贷款。想再放贷，要么股东增资，要么先收回旧贷款。`);const o=b.dep;b.loan+=10;b.dep+=10;say(`放出 10 的贷款：左边多一笔债权，右边多一笔存款。流通中的钱从 ${o} 变成 ${b.dep}，没有任何人的存款因此减少。`)},
+repay(){b.loan-=10;b.dep-=10;say('客户还掉 10：贷款和存款同时消失，流通中的钱少了 10。所以当所有人都忙着还债时，经济里的钱会变少。')},
+bad(){const k=Math.min(4,b.own);b.loan-=4;b.own-=4;say(b.own<=0?'资本亏光了，资产刚好只够还存款，再亏一分就资不抵债。这时要么被接管，要么被救助，存款保险就是为这一刻准备的。':ratio()<.08?`4 的贷款收不回来。储户的存款一分不能少，亏的是银行自己的资本，只剩 ${b.own}。资本率掉到 ${(ratio()*100).toFixed(1)}%，低于红线，银行只能停止放贷或收缩，这就是信贷紧缩。`:`4 的贷款收不回来，先由银行自己的资本承担，资本剩 ${b.own}，仍在红线以上。`)},
+raise(){b.own+=4;b.res+=4;say('股东新投入 4 的资本。按 8% 的红线，这 4 可以多支撑 50 的贷款，这就是杠杆。')},
+reset(){b={...B0};say('点“放贷 10”，注意左右两根柱子会同时长高。')}};
+$('#bkB').addEventListener('click',e=>{const q=e.target.closest('button');if(q){ACT[q.dataset.a]();draw()}});draw();
+const rb=$('#rrB');rb.append(...Array.from({length:16},()=>document.createElement('i')));
+slide('rr',v=>{const r=v/100;txt($('#rrO'),v+'%');txt($('#rrS'),E.num(100/r));txt($('#rrX'),(1/r).toFixed(1).replace('.0',''));$$('i',rb).forEach((n,k)=>n.style.height=Math.pow(1-r,k)*100+'%')});
+keep.bank={get:()=>b,set(d){b=d;draw()}};
+}
+</script>
+<script>
+// 比特币：真 SHA-256 区块链、供应增速、开环与闭环
+{
+const {$,$$,el,set,txt,halo,clamp,num,loop,sized,canvas,axes,line,showTip,hideTip,seg,keep,calm}=E;
+const K=new Uint32Array(64),I0=new Uint32Array(8);
+{const fr=x=>((x-Math.floor(x))*4294967296)|0;let n=0,p=2;while(n<64){let q=1;for(let i=2;i*i<=p;i++)if(p%i===0){q=0;break}if(q){if(n<8)I0[n]=fr(Math.sqrt(p));K[n++]=fr(Math.pow(p,1/3))}p++}}
+const enc=new TextEncoder(),w=new Uint32Array(64),rr=(x,n)=>x>>>n|x<<32-n;
+const sha=E.sha=str=>{
+  const m=enc.encode(str),n=m.length,bl=(n+8>>6)+1,b=new Uint8Array(bl*64);b.set(m);b[n]=128;const v=new DataView(b.buffer);v.setUint32(bl*64-4,n*8);v.setUint32(bl*64-8,Math.floor(n/536870912));const h=I0.slice();
+  for(let o=0;o<b.length;o+=64){for(let i=0;i<16;i++)w[i]=v.getUint32(o+i*4);
+    for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=w[i-16]+(rr(x,7)^rr(x,18)^x>>>3)+w[i-7]+(rr(y,17)^rr(y,19)^y>>>10)}
+    let[A,B,C,D,F,G,H,J]=h;
+    for(let i=0;i<64;i++){const t1=J+(rr(F,6)^rr(F,11)^rr(F,25))+(F&G^~F&H)+K[i]+w[i]|0,t2=(rr(A,2)^rr(A,13)^rr(A,22))+(A&B^A&C^B&C)|0;J=H;H=G;G=F;F=D+t1|0;D=C;C=B;B=A;A=t1+t2|0}
+    h[0]+=A;h[1]+=B;h[2]+=C;h[3]+=D;h[4]+=F;h[5]+=G;h[6]+=H;h[7]+=J}
+  return Array.from(h,x=>x.toString(16).padStart(8,'0')).join('')};
+
+const bl=['小明付给小红 5 枚','小红付给小刚 2 枚','小刚付给小丽 1 枚'].map(d=>({d,n:0,tries:0}));let diff=3,job=null,queue=[],total=0;
+const ol=$('#chain'),V=bl.map((b,i)=>{
+  const li=document.createElement('li');li.innerHTML=`<h3>区块 ${i+1}<span></span></h3><label>交易内容（可以改）<input type="text" id="bcT${i}" maxlength="40" autocomplete="off"></label><dl><div><dt>上一块的哈希</dt><dd></dd></div><div><dt>随机数</dt><dd></dd></div><div><dt>本块的哈希</dt><dd></dd></div></dl><button class="btn">挖矿</button>`;ol.append(li);
+  const inp=$('input',li),dd=$$('dd',li);inp.value=b.d;inp.addEventListener('input',()=>{b.d=inp.value;job=null;queue=[];draw();say(ok(0)&&ok(1)&&ok(2)?'三块都有效。':`第 ${i+1} 块的内容变了，指纹就全变了${i<2?'，后面的区块里还记着旧指纹，于是一起失效':''}。要让改过的账本重新有效，必须从这一块开始逐块重挖，而诚实的网络同时还在继续往前挖。`)});
+  $('button',li).onclick=()=>{total=0;queue=[i];next()};return{li,chip:$('h3 span',li),dd,btn:$('button',li)}});
+const pre=()=>'0'.repeat(diff),prev=i=>i?bl[i-1].h:'0'.repeat(64),hash=(i,n=bl[i].n)=>sha(`${i+1}|${prev(i)}|${bl[i].d}|${n}`),ok=i=>bl[i].h.startsWith(pre());
+const say=s=>txt($('#bcSay'),s),cut=(n,h)=>{const z=Math.min(26,h.match(/^0*/)[0].length),u=document.createElement('u');u.textContent=h.slice(0,z);n.replaceChildren(u,h.slice(z,26)+'…')};
+function draw(){let good=true;bl.forEach((b,i)=>{b.h=hash(i);const o=ok(i),v=V[i];v.li.classList.toggle('bad',!o);v.li.classList.toggle('cut',!good);good=good&&o;txt(v.chip,o?'有效':'无效');cut(v.dd[0],prev(i));txt(v.dd[1],num(b.n));cut(v.dd[2],b.h);v.btn.disabled=o});$('#bcAll').disabled=good}
+const done=()=>say(`挖好了，这次一共试了 ${num(total)} 次。真实网络在 2026 年 12 月底，平均每一块要试大约 5×10²³ 次，所以偷偷改旧账在经济上划不来。`);
+function next(){if(!queue.length){job=null;draw();return done()}const i=queue.shift();bl[i].h=hash(i);if(ok(i)){draw();return next()}job={i,n:0};bl[i].n=0}
+function mine(k){while(k--&&job){const h=hash(job.i,job.n);total++;if(h.startsWith(pre())){bl[job.i].n=job.n;draw();next();return}job.n++}}
+$('#bcAll').onclick=()=>{total=0;queue=[0,1,2];next()};
+loop(ol,()=>{if(!job)return;const i=job.i;mine(calm?1e6:Math.ceil(16**diff/60));if(job&&job.i===i){txt(V[i].dd[1],num(job.n));cut(V[i].dd[2],hash(i,job.n));txt(V[i].chip,'挖矿中')}});
+for(let i=0;i<3;i++){let n=0;while(!hash(i,n).startsWith('000'))n++;bl[i].n=n;bl[i].h=hash(i)}
+let first=true;const pickD=seg('bcD',v=>{diff=+v;job=null;queue=[];draw();if(!first)say('难度每多一个 0，平均要多试 16 倍。真实网络会自动调节难度，让大约每 10 分钟出一块，不管有多少矿机加入。');first=false});pickD(3);
+say('现在三块都有效。把第 1 块里的“5 枚”改成“50 枚”试试。');
+
+/* 供应增速：真实数据 */
+const Y0=2013,BT=[14.94,12.06,9.93,6.96,4.35,4.06,3.88,2.5,1.77,1.76,1.75,1.11,.84],M2=[5.5,5.96,5.74,6.83,4.88,3.63,6.67,24.54,12.39,-1,-2.44,3.41,4.04],ss=$('#supS');
+sized(ss,W=>{
+  const H=330,l=46,r=W-46,t=30,b=H-34;canvas(ss,W,H);const n=BT.length,nar=W<460;
+  const{X,Y}=axes(ss,{l,r,t,b,x0:0,x1:n-1,y0:-5,y1:25,yt:[-5,0,5,10,15,20,25],xt:nar?[0,3,6,9,12]:[0,2,4,6,8,10,12],fy:v=>String(v).replace('-','−')+'%',fx:v=>Y0+v});
+  for(const x of[3.52,7.36,11.3]){el('path',{d:`M${X(x)} ${t}V${b}`,stroke:'var(--mute)','stroke-width':1.5,'stroke-dasharray':'6 4'},ss);el('text',{x:X(x),y:t-10,'text-anchor':'middle','font-size':14,style:'fill:var(--mute)'},ss,'减半')}
+  for(const[a,c]of[[M2,'var(--fire)'],[BT,'var(--ink)']]){el('path',{d:line(a,X,Y),fill:'none',stroke:c,'stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round'},ss);el('circle',{cx:X(n-1),cy:Y(a.at(-1)),r:5,fill:c,stroke:'var(--bg)','stroke-width':2},ss)}
+  el('text',{x:X(n-1)+9,y:Y(4.04)+2,'font-size':15},ss,'4.0%');el('text',{x:X(n-1)+9,y:Y(.84)+10,'font-size':15},ss,'0.8%');el('text',{x:X(7)-11,y:Y(24.54)+8,'text-anchor':'end','font-size':16,style:halo},ss,'24.5%');
+  const cr=el('path',{stroke:'var(--ink)','stroke-width':1.5,opacity:0},ss),hit=el('rect',{x:l-10,y:0,width:r-l+20,height:H,fill:'transparent'},ss);
+  const mv=e=>{const q=ss.getBoundingClientRect(),i=clamp(Math.round((e.clientX-q.left-l)/(r-l)*(n-1)),0,n-1);set(cr,{d:`M${X(i)} ${t}V${b}`,opacity:1});showTip(q.left+X(i),e.clientY,Y0+i+' 年',[['#fff',`比特币 ${num(BT[i],2)}%`],['#fb5426',`美元 M2 ${num(M2[i],2)}%`]])};
+  hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>{cr.setAttribute('opacity',0);hideTip()})});
+$('#supT').innerHTML='<thead><tr><th>年份</th><th class="r">比特币供应</th><th class="r">美元 M2</th></tr></thead><tbody>'+BT.map((v,i)=>`<tr><td>${Y0+i}</td><td class="r">${num(v,2)}%</td><td class="r">${num(M2[i],2)}%</td></tr>`).join('')+'</tbody>';
+
+/* 开环与闭环 */
+const os=$('#olS'),N=120;let ev=[],F=[],C=[],st=null,run=false,acc=0,bad=false,g=null;
+const rnd=(()=>{let s=11;return()=>{s=s*16807%2147483647;return s/2147483647-.5}})();
+const fresh=()=>{st={D:1,G:1,S:1,m:0};F=[100];C=[100]};
+const stepM=()=>{const m=++st.m;for(const e of ev)if(e[0]===m){if(e[1]==='bad')bad=true;else st.G*=e[1]}
+  st.G*=Math.exp(rnd()*.075);st.D+=(st.G-st.D)*.34;const goal=100*Math.pow(.98,m/12),vf=100*st.D/st.S;st.S*=bad?1.05:1+clamp((vf/goal-1)*.62,-.3,.3);F.push(100*st.D/st.S);C.push(100*st.D)};
+const olDraw=()=>{if(!g)return;const mx=Math.max(200,Math.ceil(Math.max(...C)/50)*50);if(mx!==g.mx)return olBuild(g.W,mx);
+  for(const[p,d,tx,a]of[[g.p1,g.d1,g.t1,F],[g.p2,g.d2,g.t2,C]]){p.setAttribute('d',line(a,g.X,g.Y));const x=g.X(a.length-1),y=g.Y(a.at(-1));set(d,{cx:x,cy:y});txt(tx,String(Math.round(a.at(-1))));set(tx,{x:x+10,y:y+5})}
+  if(Math.abs(g.Y(F.at(-1))-g.Y(C.at(-1)))<16){const up=C.at(-1)>=F.at(-1)?1:-1;g.t2.setAttribute('y',g.Y(C.at(-1))+5-up*8);g.t1.setAttribute('y',g.Y(F.at(-1))+5+up*8)}};
+const olBuild=(W,mx=200)=>{const H=330,l=46,r=W-46,t=30,b=H-34;canvas(os,W,H);const k=mx>300?100:50,yt=[];for(let v=0;v<=mx;v+=k)yt.push(v);
+  const a=axes(os,{l,r,t,b,x0:0,x1:N,y0:0,y1:mx,yt,xt:[0,24,48,72,96,120],fx:v=>v?`${v/12} 年`:'现在'});el('text',{x:l-38,y:14,'font-size':14,style:'fill:var(--mute)'},os,'购买力，起点为 100');
+  const mk=c=>el('path',{fill:'none',stroke:c,'stroke-width':3.5,'stroke-linejoin':'round'},os),dt=c=>el('circle',{r:6,fill:c,stroke:'var(--bg)','stroke-width':2},os),tx=()=>el('text',{'font-size':16},os,'');
+  g={W,mx,X:a.X,Y:a.Y,p1:mk('var(--fire)'),p2:mk('var(--ink)'),d1:dt('var(--fire)'),d2:dt('var(--ink)'),t1:tx(),t2:tx()};olDraw()};
+const osay=s=>txt($('#olSay'),s),bb=$('[data-a=bad]',$('#olB'));
+const full=()=>{fresh();while(st.m<N)stepM();run=false;olDraw()};
+const DEF=()=>{ev=[[20,1.55],[64,.5]];bad=false;bb.setAttribute('aria-pressed',false);osay('图中第 2 年需求大涨，第 5 年多需求大跌。央行按目标增减供应，把波动吸收掉，代价是购买力每年缓慢下降约 2%。比特币的供应不会响应，冲击全部变成价格。')};
+const go=e=>{if(!run){ev=[];fresh();run=true;ev.push([8,e])}else ev.push([st.m+1,e]);if(calm)full()};
+$('#olB').addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;const a=q.dataset.a;
+  if(a==='up'){go(1.55);osay('想持有的人突然变多。法币这边，央行增加供应，购买力只鼓起一个小包；比特币的供应不动，需求涨多少，价格就涨多少。')}
+  if(a==='dn'){go(.55);osay('大家突然想换成别的资产。央行回收流动性把购买力稳住；比特币没有人出来接盘，只能靠价格下跌找到愿意买的人。')}
+  if(a==='bad'){if(bad||ev.some(x=>x[1]==='bad')){DEF();full()}else{go('bad');bb.setAttribute('aria-pressed',true);osay('控制器坏了：央行每个月多印 5%。闭环的好处瞬间变成灾难，购买力一路归零，这就是恶性通胀。开环系统不受影响，这正是比特币支持者最看重的一点。')}}
+  if(a==='re'){DEF();fresh();run=true;if(calm)full()}});
+loop(os,dt=>{if(!run)return;acc+=dt*22;while(acc>1&&st.m<N){acc--;stepM()}if(st.m>=N)run=false;olDraw()});
+DEF();full();sized(os,W=>olBuild(W,g?g.mx:200));
+keep.chain={get:()=>({d:bl.map(b=>b.d),n:bl.map(b=>b.n),diff}),set(d){d.d.forEach((x,i)=>{bl[i].d=x;bl[i].n=d.n[i];$('#bcT'+i).value=x});pickD(d.diff)}};
+}
+</script>
+<script>
+// 微观：供需反馈与边际决策
+{
+const {$,$$,el,set,txt,halo,clamp,num,loop,sized,canvas,axes,slide,keep,calm}=E;
+let d=0,s=0,b=4,cap=0,p=12,g=null;const sv=$('#sdS'),QD=x=>60+b*(12-x)+d,QS=x=>60+6*(x-12)+s,sg=v=>v>0?'+'+v:v<0?'−'+-v:'±0';
+E.price=()=>p;
+sized(sv,W=>{
+  const H=clamp(W*.6,330,500),l=44,r=W-16,t=26,bt=H-44;canvas(sv,W,H);
+  const{X,Y}=axes(sv,{l,r,t,b:bt,x0:0,x1:130,y0:0,y1:24,yt:[0,6,12,18,24],xt:[0,30,60,90,120]});
+  el('text',{x:l-36,y:12,'font-size':15,style:'fill:var(--mute)'},sv,'价格，元/杯');el('text',{x:r,y:H-2,'text-anchor':'end','font-size':15,style:'fill:var(--mute)'},sv,'数量，万杯/天');
+  const P=(c,w,da)=>el('path',{fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-dasharray':da},sv);
+  g={X,Y,l,bt,r,area:el('rect',{x:l,fill:'var(--tint)','fill-opacity':.55},sv),gd:P('var(--line)',4),gs:P('var(--line)',4),D:P('var(--fire)',6),S:P('var(--sea)',6),pl:P('var(--ink)',2.5,'7 6'),gap:P('var(--ink)',12),cp:P('var(--ink)',4),
+    td:el('text',{'font-size':19,style:halo},sv,'需求：买家'),ts:el('text',{'font-size':19,style:halo},sv,'供给：卖家'),tg:el('text',{'font-size':18,'text-anchor':'middle',style:halo},sv,''),tc:el('text',{'font-size':16,x:r,'text-anchor':'end'},sv,'法定最高价 9 元'),ta:el('text',{x:l+12,y:bt-12,'font-size':16},sv,''),
+    dot:el('circle',{r:10,fill:'var(--ink)',stroke:'var(--bg)','stroke-width':3},sv)};
+  const seg=f=>{const a=[];for(let x=0;x<=24.01;x+=.5){const q=f(x);if(q>=0&&q<=130)a.push([X(q),Y(x)])}return a};g.seg=seg;g.pd=a=>a.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+  const kd=b;b=4;const od=d,os=s;d=0;s=0;g.gd.setAttribute('d',g.pd(seg(QD)));g.gs.setAttribute('d',g.pd(seg(QS)));d=od;s=os;b=kd;draw()});
+let msg='';
+function draw(){
+  const qd=Math.max(0,QD(p)),qs=Math.max(0,QS(p)),q=Math.min(qd,qs),dif=qd-qs;
+  if(g){const{X,Y}=g,a=g.seg(QD),z=g.seg(QS);g.D.setAttribute('d',g.pd(a));g.S.setAttribute('d',g.pd(z));
+    set(g.area,{y:Y(p),width:Math.max(0,X(q)-g.l),height:g.bt-Y(p)});g.pl.setAttribute('d',`M${g.l} ${Y(p)}H${X(Math.max(qd,qs))}`);
+    const big=Math.abs(dif)>1.5;g.gap.setAttribute('d',big?`M${X(q)+4} ${Y(p)}H${X(Math.max(qd,qs))-4}`:'');g.gap.setAttribute('stroke',dif>0?'var(--fire)':'var(--sea)');set(g.tg,{x:clamp(X((qd+qs)/2),g.l+50,g.r-46),y:Y(p)+(dif>0?30:-16)});txt(g.tg,big?(dif>0?'短缺 ':'过剩 ')+Math.round(Math.abs(dif)):'');
+    g.cp.setAttribute('d',cap?`M${g.l} ${Y(cap)}H${g.r}`:'');set(g.tc,{y:Y(9)+22,opacity:cap?1:0});set(g.dot,{cx:X(q),cy:Y(p)});
+    const lo=a.find(v=>v[0]<=g.r-112)||a.at(-1),hi=z.at(-1);
+    set(g.td,{x:lo[0]+12,y:clamp(lo[1]-9,40,g.bt-9)});set(g.ts,{x:hi[0]-18,y:Math.max(hi[1]+1,g.Y(24)+5),'text-anchor':'end'});txt(g.ta,q>24?`面积＝成交额 ${num(p*q)} 万元`:'')}
+  txt($('#sdP'),p.toFixed(1));txt($('#sdQ'),String(Math.round(q)));
+  const pp=p.toFixed(1);let m;
+  if(cap&&p>=cap-.01&&dif>1.5)m=`限价 9 元：想买的有 ${Math.round(qd)} 万杯，愿意卖的只有 ${Math.round(qs)} 万杯。价格不能涨，就改由排队、关系和黄牛来分配。`;
+  else if(Math.abs(dif)>1.5)m=dif>0?`现在 ${pp} 元，想买的比想卖的多 ${Math.round(dif)} 万杯，有人愿意加价，价格正在上升。`:`现在 ${pp} 元，有 ${Math.round(-dif)} 万杯卖不出去，有人开始降价，价格正在下降。`;
+  else{const D=d>0?'需求变多':'需求变少',S=s>0?'供给变多':'供给变少',w=d>0?'往上推':'往下压',n=Math.round(q);
+    m=!d&&!s?'供需相等，价格停在 12 元附近，买卖双方都没有理由改变它。':!s?`${D}：价格${d>0?'升':'降'}到 ${pp} 元，成交量也一起${d>0?'上升':'下降'}。`:!d?`${S}：价格${s<0?'升':'降'}到 ${pp} 元，成交量${s<0?'反而下降':'上升'}。`:
+      d>0!==s>0?`${D}，${S}，两边都把价格${w}，到了 ${pp} 元；对成交量的作用却相反，最后停在 ${n} 万杯。`:`${D}，${S}，两边都把成交量${w}，到了 ${n} 万杯；对价格的作用却相反，最后停在 ${pp} 元。`;
+    if(d||s)m+=b<=2.5?'买家对价格不敏感，涨价赶不走他们，药品和汽油就是这样。':b>=6?'买家很敏感，一涨价就换别的喝，冲击主要变成了销量变化。':''}
+  txt($('#sdSay'),m)}
+const sd=slide('sdD',v=>{d=v;txt($('#sdDo'),sg(v))}),ss=slide('sdSp',v=>{s=v;txt($('#sdSo'),sg(v))}),se=slide('sdE',v=>{b=v;txt($('#sdEo'),v<=2.5?'低，像药品':v>=6?'高，随时能替代':'中等')});
+const setCap=v=>{cap=v;$('[data-a=cap]',$('#sdB')).setAttribute('aria-pressed',!!v)};
+$('#sdB').addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;const a=q.dataset.a;if(a==='hot')sd.set(30);if(a==='tea')ss.set(-30);if(a==='cap')setCap(cap?0:9);if(a==='re'){sd.set(0);ss.set(0);se.set(4);setCap(0)}});
+
+/* 边际 */
+const mv=$('#mgS'),mc=k=>4+1.1*k,N=14;let Q=4,mg=null,auto=0;
+sized(mv,W=>{const H=clamp(W*.5,300,410),l=56,r=W-6,t=30,bt=H-40;canvas(mv,W,H);const{X,Y}=axes(mv,{l,r,t,b:bt,x0:0,x1:N,y0:-1000,y1:1500,yt:[-1000,-500,0,500,1000,1500],fy:v=>num(v)});
+  el('text',{x:0,y:14,'font-size':15,style:'fill:var(--mute)'},mv,'再多做 100 杯，多赚多少元');const bw=(r-l)/N;
+  mg={Y,B:Array.from({length:N},(_,i)=>{if(i%2)el('text',{x:l+bw*(i+.5),y:bt+22,'text-anchor':'middle','font-size':14,style:'fill:var(--mute)'},mv,num((i+1)*100));return el('rect',{x:l+bw*i+3,width:bw-6,rx:4,'stroke-width':2},mv)}),t:el('text',{'text-anchor':'middle','font-size':18},mv,''),l,bw};el('path',{d:`M${l} ${Y(0)}H${r}`,stroke:'var(--ink)','stroke-width':3},mv);drawM()});
+const gain=k=>(p-mc(k))*100;
+function drawM(){let sum=-1500;for(let k=1;k<=Q;k++)sum+=gain(k);txt($('#mgP'),(sum>0?'+':'')+num(sum));if(!mg)return;
+  mg.B.forEach((n,i)=>{const v=clamp(gain(i+1),-1000,1500),y=mg.Y(Math.max(v,0)),h=Math.abs(mg.Y(v)-mg.Y(0)),on=i<Q;set(n,{y,height:Math.max(1,h),fill:on?(v>=0?'var(--fire)':'var(--ink)'):'transparent',stroke:on?'none':'var(--mute)'})});
+  if(Q){const v=clamp(gain(Q),-1000,1500);set(mg.t,{x:clamp(mg.l+mg.bw*(Q-.5),mg.l+26,mg.l+mg.bw*N-26),y:v>=0?mg.Y(v)-10:mg.Y(v)+22});txt(mg.t,(v>0?'+':'')+num(gain(Q)))}else txt(mg.t,'')}
+const mq=slide('mgQ',v=>{Q=v;txt($('#mgO'),v*100+' 杯');drawM()});mq.r.addEventListener('pointerdown',()=>{auto=0});
+$('#mgGo').onclick=()=>{auto=.01};
+let lastP=0;
+loop($('#market'),dt=>{const o=p;const k=.14*(QD(p)-QS(p));p=calm?12+(d-s)/(b+6):p+k*dt;p=clamp(p,1,23.5);if(cap&&p>cap)p=calm?cap:Math.max(cap,p-Math.max(4*dt,0));
+  if(o!==p||!lastP||lastP!==d+s*100+b*1e4+cap*1e6){lastP=d+s*100+b*1e4+cap*1e6||1;draw();drawM()}
+  if(auto){auto+=dt;if(auto>.24||calm){auto=.01;if(Q<N&&gain(Q+1)>0)mq.set(Q+1);else if(Q>0&&gain(Q)<0)mq.set(Q-1);else auto=0}}});
+draw();drawM();
+keep.market={get:()=>({d,s,b,cap,Q}),set(o){sd.set(o.d);ss.set(o.s);se.set(o.b);setCap(o.cap);mq.set(o.Q)}};
+}
+</script>
+<script>
+// 宏观：GDP 构成与央行控制回路
+{
+const {$,$$,el,set,txt,clamp,num,loop,sized,canvas,axes,slide,seg,keep,calm}=E;
+const GD=[['居民消费',39.97,67.91],['投资',40.48,21.53],['政府消费',16.71,13.62],['净出口',2.93,-3.07]],Z=4,ks=1.05;
+$('#gdpL').innerHTML=GD.map(([n,...v])=>`<li><strong>${n}</strong><div class="gb">${v.map((x,i)=>`<div><i style="width:${Math.abs(x)*ks}%;margin-left:${x<0?Z+x*ks:Z}%;${x<0?'border-radius:4px 0 0 4px;':''}background:var(--${i?'sea':'fire'})"></i><span>${num(x,1)}%</span></div>`).join('')}</div></li>`).join('');
+
+/* 产出、通胀、利率三个状态；利率滞后三个季度起作用；通胀低于 1% 后工资物价难再往下跌，传导只剩一成 */
+const N=41,RHO=.6,SIG=.32,KAP=.26,RIG=.1,svg=$('#cbS');let A=1.5,man=false,mi=3,S,h,W0=0,wide='',acc=0,pause=false,pend={y:0,pi:0},g=null,note='',noteT=0;
+const rn=()=>Math.random()+Math.random()+Math.random()-1.5;
+function step(q=1){const il=h.i.at(-3),y1=clamp(RHO*S.y-SIG*(il-S.pi-1)+pend.y+rn()*.16*q,-14,12),p1=clamp(S.pi+KAP*S.y*(S.y<0&&S.pi<1?RIG:1)+pend.pi+rn()*.09*q,-8,18);pend={y:0,pi:0};S.y=y1;S.pi=p1;S.i=man?mi:clamp(3+A*(p1-2)+.5*y1,0,Math.max(16,p1+8));
+  h.y.push(y1);h.pi.push(p1);h.i.push(S.i);for(const k in h)if(h[k].length>N+1)h[k].shift()}
+function reset(shock){S={y:0,pi:2,i:3};h={y:[0,0,0],pi:[2,2,2],i:[3,3,3]};for(let k=3;k<N+1;k++){if(shock&&k===9)pend.pi=3;step()}}
+/* 每条曲线两档坐标：平时用窄的，数值超出就整体换成宽的 */
+const PN=[['pi','通胀（虚线是 2% 的目标）','var(--fire)',[-4,12,[0,4,8,12]],[-8,20,[0,10,20]]],['i','政策利率','var(--ink)',[0,16,[0,8,16]],[0,32,[0,16,32]]],['y','产出缺口（实际产出比正常水平高多少）','var(--sea)',[-8,8,[-8,0,8]],[-16,16,[-16,0,16]]]];
+const need=()=>PN.map(([k,,,a])=>h[k].some(v=>v>a[1]||v<a[0])?1:0).join('');
+function build(){const W=W0;wide=need();const l=48,r=W-60,ph=W<460?104:120,gp=60,H=PN.length*(ph+gp)+6;canvas(svg,W,H);const df=el('defs',{},svg);
+  g=PN.map(([k,n,c,...R],j)=>{const [y0,y1,yt]=R[+wide[j]],t=j*(ph+gp)+30,b=t+ph,a=axes(svg,{l,r,t,b,x0:0,x1:N-1,y0,y1,yt,fy:v=>num(v)+'%',xt:j===2?[0,20,40]:[],fx:v=>v===40?'现在':v===20?'5 年前':'10 年前'});
+    el('text',{x:0,y:t-12,'font-size':17},svg,n);if(k==='pi'){el('path',{d:`M${l} ${a.Y(2)}H${r}`,stroke:'var(--mute)','stroke-width':1.5,'stroke-dasharray':'6 4'},svg)}
+    const cp=el('clipPath',{id:'cl'+k},df);el('rect',{x:l,y:t-3,width:r-l+1,height:ph+6},cp);
+    return{k,X:a.X,Y:v=>a.Y(clamp(v,y0,y1)),p:el('path',{fill:'none',stroke:c,'stroke-width':3.5,'stroke-linejoin':'round','clip-path':`url(#cl${k})`},svg),d:el('circle',{r:6,fill:c,stroke:'var(--bg)','stroke-width':2},svg),t:el('text',{'font-size':18},svg,'')}})}
+sized(svg,W=>{W0=W;build();draw(0)});
+function draw(f){if(g&&need()!==wide)build();if(g)for(const q of g){const a=h[q.k],o=a.length-N;q.p.setAttribute('d',a.map((v,i)=>(i?'L':'M')+(q.X(i-f*o)).toFixed(1)+' '+q.Y(v).toFixed(1)).join(''));const v=a.at(-1-(o&&f<1?1:0))+(o?(a.at(-1)-a.at(-2))*f:0);set(q.d,{cx:q.X(N-1),cy:q.Y(v)});set(q.t,{x:q.X(N-1)+11,y:q.Y(v)+6});txt(q.t,num(v,1)+(q.k==='y'?'':'%'))}
+  const e=h.pi.slice(-40).reduce((s,v)=>s+Math.abs(v-2),0)/40;txt($('#cbSc'),e.toFixed(1));
+  let m;const lo=S.i<=.01;
+  if(noteT>0)m=note;else if(S.pi>9.5)m=S.i>S.pi+1?'利率已经拧得比通胀还高，刹车开始起作用。代价是产出先掉下去，这段要熬好几个季度。1980 年代初的美联储就是这样压住通胀的，也换来了一次严重衰退。':man?'通胀脱缰了：利率还没有通胀高，扣掉通胀后的实际利率太低，等于一边踩刹车一边溜坡。把利率拧到比通胀还高几个点，或者点重来。':'通胀脱缰了：加息的幅度赶不上通胀，扣掉通胀后的实际利率反而在下降，等于一边踩刹车一边溜坡。把系数调到 1.5，或者点重来。';
+  else if(lo&&S.pi<-1)m='通缩螺旋：利率到 0 就不能再低，物价下跌让实际利率更高，需求更弱。单靠利率已经救不回来，点几次财政刺激试试。';
+  else if(lo)m='利率已经到 0，阀门拧到头了，这叫零利率下限。这时常要靠财政刺激，或者央行直接买债放水。';
+  else if(man)m='现在由你来拧。盯住通胀，但记住今天的动作要三个季度后才起作用，所以要看它往哪走，而不只是现在在哪。';
+  else m=A<.95?'系数小于 1：通胀涨 1 点，利率涨不到 1 点，实际利率反而变低，系统没有负反馈。一次冲击就能让它越跑越远。':A<=1.05?'系数刚好是 1：实际利率不变，通胀受到冲击后停在新位置，不会自己回到 2%。':A<=2.2?'系数大于 1：每次都比通胀多加一点，实际利率上升，需求降温，通胀慢慢回到 2%。':A<2.8?'反应偏猛：回到目标更快，但会冲过头再拉回来，来回几次才停。':'反应过猛，又碰上滞后，系统开始来回震荡，和增益调得太大的控制器一模一样。';
+  txt($('#cbSay'),m)}
+const an=slide('cbA',v=>{A=v;noteT=0;txt($('#cbAo'),v.toFixed(1))}),mn=slide('cbI',v=>{mi=v;txt($('#cbIo'),v.toFixed(v*4%2?2:1)+'%')});
+const pm=seg('cbM',v=>{man=v==='man';$('#cbAl').hidden=man;$('#cbIl').hidden=!man;if(man&&S)mn.set(Math.round(clamp(S.i,0,24)*4)/4);noteT=0});
+const NT={oil:'油价推高所有东西的成本，通胀突然跳高 3 个点。看利率和产出怎样为此付出代价。',dem:'大家突然不敢花钱，产出掉到正常水平以下，通胀随后开始下滑。',fis:'政府增加支出，直接把需求顶上去一截，几个季度后通胀也会抬头。'};
+const pb=$('[data-a=pause]',$('#cbB'));const setP=v=>{pause=v;txt(pb,v?'继续':'暂停')};
+$('#cbB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(NT[a]){note=NT[a];noteT=5;setP(false);if(a==='oil')pend.pi+=3;if(a==='dem')pend.y-=5;if(a==='fis')pend.y+=4;if(calm)for(let i=0;i<14;i++)step()}
+  if(a==='pause')setP(!pause);if(a==='re'){reset(false);noteT=0;setP(false)}if(calm)draw(1)});
+reset(true);draw(0);
+loop(svg,dt=>{if(calm||pause)return;noteT-=dt;acc+=dt*2.6;while(acc>=1){acc--;step()}draw(acc)});
+E.sim={get h(){return h},step,reset};
+keep.macro={get:()=>({A,mi,man}),set(o){an.set(o.A);pm(o.man?'man':'auto');mn.set(o.mi)}};
+}
+</script>
+<script>
+// 公司：三表联动（复式记账引擎）、真实利润表、ROE 拆解
+{
+const {$,$$,el,set,txt,clamp,num,sized,canvas,loop,keep,calm}=E;
+const K=['cash','ar','inv','ppe','debt','cap','re','rev','cogs','opex','dep','int','cfo','cfi','cff'],zero=()=>Object.fromEntries(K.map(k=>[k,0]));
+const AC={
+equity:['股东再投 50',{cash:50,cap:50,cff:50},'股东投入 50：现金多 50，股本也多 50。这不是赚来的，所以利润表一个数都不动。'],
+borrow:['向银行借 40',{cash:40,debt:40,cff:40},'借入 40：现金多了，欠银行的也多了。借钱不算收入，利润表不动。'],
+repay:['还本金 20',{cash:-20,debt:-20,cff:-20},'还掉 20 本金：现金和借款一起减少。还本金不算费用，只有利息才算。'],
+interest:['付利息 2',{cash:-2,re:-2,int:2,cfo:-2},'付利息 2：现金少 2，利润也少 2。'],
+div:['给股东分红 10',{cash:-10,re:-10,cff:-10},'分红 10：现金和留存收益一起减少。这是把赚到的钱分给股东，不算费用，所以净利润不变。'],
+buy:['买设备 40',{cash:-40,ppe:40,cfi:-40},'买设备 40：现金变成了设备，总资产没变。这笔钱不会一次性算成费用，以后每年折旧一点。'],
+stock:['进原料 30',{cash:-30,inv:30,cfo:-30},'进原料 30：现金变成了存货。还没卖出去就不算成本，所以利润表不动。'],
+wage:['付工资房租 25',{cash:-25,re:-25,opex:25,cfo:-25},'付工资和房租 25：现金少 25，利润也少 25。'],
+sell:['门店现金卖 40',{cash:40,inv:-15,re:25,rev:40,cogs:15,cfo:40},'现金卖出 40，用掉 15 的原料：现金多 40，存货少 15，中间的 25 就是毛利，进了留存收益。'],
+credit:['赊给加盟商 60',{ar:60,inv:-25,re:35,rev:60,cogs:25},'赊出去 60 的货，用掉 25 的原料：收入多 60，利润多 35，现金却一分没多。差额先挂在“应收账款”里，也就是一张欠条。'],
+collect:['收回欠款',null,''],
+dep:['设备折旧 8',{ppe:-8,re:-8,dep:8},'折旧 8：机器用旧了，价值少 8，利润也少 8，但没有任何现金离开公司。']};
+const GR=[['找钱和还钱',['equity','borrow','repay','interest','div']],['花钱',['buy','stock','wage']],['做生意',['sell','credit','collect','dep']]];
+$('#fmA').innerHTML=GR.map(([n,a])=>`<div><p>${n}</p><div class="row">${a.map(k=>`<button class="btn" data-a="${k}">${AC[k][0]}</button>`).join('')}</div></div>`).join('')+'<div style="grid-column:1/-1" class="row"><button class="btn main" data-a="demo">看一家赚钱的公司怎样发不出工资</button><button class="btn" data-a="reset">重新开张</button></div>';
+let s,demo=null;const say=(m,al)=>{txt($('#fmSay'),m);$('#fmN').classList.toggle('alarm',!!al)};
+const LT=E.tower($('#fmB'),'公司有什么',330),RT=E.tower($('#fmB'),'归谁所有',330);
+const rows=(host,defs)=>{const R=defs.map(([k,n,sum])=>{const d=document.createElement('div');if(sum)d.className='sum';const a=document.createElement('span'),b=document.createElement('s'),i=document.createElement('i'),c=document.createElement('b');a.textContent=n;b.append(i);d.append(a,b,c);host.append(d);return{k,d,b,i,c,v:null}});
+  return(dat,lo,hi)=>{const X=v=>(v-lo)/(hi-lo||1)*100;for(const r of R){const[a,b,col,v]=dat[r.k];r.b.style.setProperty('--z',X(0)+'%');r.i.style.cssText=`left:${X(Math.min(a,b))}%;width:${Math.max(Math.abs(b-a)/(hi-lo||1)*100,v?1:0)}%;background:var(--${col})`;txt(r.c,num(v));if(r.v!==null&&r.v!==v){r.d.classList.remove('flash');void r.d.offsetWidth;r.d.classList.add('flash')}r.v=v}}};
+const CF=rows($('#fmC'),[['o','经营'],['i','投资'],['f','筹资'],['c','期末现金',1]]),PL=rows($('#fmP'),[['r','收入'],['g','商品成本'],['w','工资房租'],['d','折旧'],['n','利息'],['p','净利润',1]]);
+const net=()=>s.rev-s.cogs-s.opex-s.dep-s.int;
+function draw(){
+  const A=s.cash+s.ar+s.inv+s.ppe,L=s.debt+s.cap+s.re,hole=Math.max(0,-s.cap-s.re),k=Math.min(1.9,322/Math.max(A+hole,1)),loss=s.re<0;
+  LT([['hole','k-hole','窟窿',hole],['ppe','k-real','设备',s.ppe],['inv','k-real2','存货',s.inv],['ar','k-owed','应收账款',s.ar],['cash','k-cash','现金',s.cash]],k);
+  RT([['debt','k-debt','借款',s.debt],['cap','k-own',loss?`股本（已亏 ${num(-s.re)}）`:'股本',loss?Math.max(0,s.cap+s.re):s.cap],['re','k-keep','留存收益',Math.max(0,s.re)]],k);
+  const c=v=>v<0?'mute':'fire';CF({o:[0,s.cfo,c(s.cfo),s.cfo],i:[0,s.cfi,c(s.cfi),s.cfi],f:[0,s.cff,c(s.cff),s.cff],c:[0,s.cash,'fire',s.cash]},Math.min(0,s.cfo,s.cfi,s.cff),Math.max(10,s.cash,s.cfo,s.cfi,s.cff));
+  const a=s.rev,b=a-s.cogs,d=b-s.opex,e=d-s.dep,f=e-s.int;PL({r:[0,a,'ink',a],g:[b,a,'mute',-s.cogs],w:[d,b,'mute',-s.opex],d:[e,d,'mute',-s.dep],n:[f,e,'mute',-s.int],p:[0,f,f<0?'ink':'fire',f]},Math.min(0,b,d,e,f),Math.max(10,a));
+  $('#fmE').replaceChildren(...[`资产 ${num(A)} ＝ 借款 ${num(s.debt)} ＋ 股本 ${num(s.cap)} ${loss?'－':'＋'} ${loss?'亏损':'留存收益'} ${num(Math.abs(s.re))}`,`现金 ${num(s.cash)} ＝ 经营 ${num(s.cfo)} ＋ 投资 ${num(s.cfi)} ＋ 筹资 ${num(s.cff)}`].map(t=>Object.assign(document.createElement('span'),{textContent:t.replace(/ (?![＝＋－])/g,'\u00a0')})));
+  if(A!==L||s.cash!==s.cfo+s.cfi+s.cff)console.error('账不平',A,L);
+  const off=(a,v)=>{$(`#fmA [data-a=${a}]`).disabled=v};off('collect',!s.ar);off('repay',s.debt<20);off('interest',!s.debt);off('dep',s.ppe<8);off('div',s.re<10)}
+function act(k){
+  let f=AC[k][1],m=AC[k][2];if(k==='collect'){const v=s.ar;f={cash:v,ar:-v,cfo:v};m=`收回 ${v} 欠款：欠条变成现金。收入在卖出那天就记过了，所以利润表不动，只有现金在动。`}
+  if((f.inv||0)<0&&s.inv+f.inv<0){say(`原料只剩 ${s.inv}，不够做这一单，先进原料。`,1);return false}
+  if((f.cash||0)<0&&s.cash+f.cash<0){const n=net();say(n>0?`现金只有 ${s.cash}，付不出 ${-f.cash}。利润表上明明赚了 ${n}，但工资和货款要用现金付。这就是资金链断裂，很多公司倒闭时，账面利润还是正的。${s.ar?`现在能救它的是那张 ${s.ar} 的欠条，试试“收回欠款”。`:''}`:`现金只有 ${s.cash}，付不出 ${-f.cash}。先找钱，或者卖货。`,1);return false}
+  for(const q in f)s[q]+=f[q];const e=s.cap+s.re;say(e<0?`${m}现在欠的债比全部资产还多 ${-e}，这叫资不抵债：股东的钱已经亏光，债主可以申请让它破产。`:m,e<0);draw();return true}
+const run=a=>a.every(act);
+function open(){s=zero();run(['equity','equity','borrow','buy','stock','sell','sell','wage','stock'])}
+$('#fmA').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.a;demo=null;
+  if(k==='reset'){open();say('重新开张：股东投了 100，借了 40，买了设备，已经卖过两轮。接下来由你经营。')}
+  else if(k==='demo'){s=zero();run(['equity','equity','borrow']);say('开张：股东投 100，银行借 40，账上有 140 现金。接下来生意看起来很好。');draw();demo={q:['buy','stock','credit','stock','credit','wage','wage'],t:0};if(calm){demo.q.forEach(act);demo=null}}
+  else act(k)});
+loop($('#company'),dt=>{if(!demo)return;demo.t+=dt;if(demo.t>2.6){demo.t=0;const k=demo.q.shift();if(!act(k)||!demo.q.length)demo=null}});
+open();say('公司已经开张：股东投了 100，借了 40，买了设备，卖过两轮。现在由你经营，点上面任意一个动作。');
+keep.firm={get:()=>s,set(d){s=d;draw()}};
+
+/* 蜜雪集团 2025 年利润表，人民币千元 */
+const X={rev:33559923,cogs:23108161,oth:347626,sell:2036880,adm:1081535,rd:101348,misc:29461,tax:1623087,net:5927077},pc=v=>v/X.rev*100,sk=$('#skS');
+sized(sk,W=>{
+  const nr=W<620,lg=W>=980,k=nr?1.3:clamp(W/470,1.7,2.5),R=nr?12:22,y0=nr?52:64,w0=nr?62:150,c=pc(X.cogs)*k,gr=pc(X.rev-X.cogs)*k,ex=pc(X.sell+X.adm+X.rd+X.misc)*k,ot=pc(X.oth)*k,tx=pc(X.tax)*k,nt=pc(X.net)*k,yb=y0+100*k,end=yb+R+(nr?34:46),H=end+(nr?62:74);canvas(sk,W,H);
+  const x1=w0+(nr?4:W*.05),x2=nr?W*.56:W*.52,x3=nr?W*.745:W*.72,xo=nr?W*.5:W*.43,xe=W-(nr?26:40);
+  const turn=(xs,yt,yB,xc,f)=>{const th=yB-yt;el('path',{d:`M${xs} ${yt}H${xc}A${R+th} ${yB-yt+R} 0 0 1 ${xc+R+th} ${yB+R}V${end}H${xc+R}V${yB+R}A${R} ${R} 0 0 0 ${xc} ${yB}H${xs}Z`,fill:f},sk);return xc+R+th/2};
+  const g1=y0+gr,m1=turn(w0,g1,yb,x1,'var(--ink)');
+  el('path',{d:`M0 ${y0}H${w0+.5}V${yb}H0Z`,fill:'var(--fire)'},sk);
+  const top=y0-ot,b2=g1-ex,b3=b2-tx;el('path',{d:`M${w0} ${y0}H${xo}V${top}H${xe}V${b3}H${x3}V${b2}H${x2}V${g1}H${w0}Z`,fill:'var(--fire)'},sk);
+  const m2=turn(x2-1,b2,g1,x2,'var(--mute)'),m3=turn(x3-1,b3,b2,x3,'var(--mute)');
+  const mid=(top+b3)/2,hh=nt/2+(nr?9:13);el('path',{d:`M${xe-1} ${mid-hh}L${W} ${mid}L${xe-1} ${mid+hh}Z`,fill:'var(--fire)'},sk);
+  el('path',{d:`M${xo+ot/2+1} ${y0-(nr?30:38)}V${top+1}`,stroke:'var(--fire)','stroke-width':Math.max(2,ot)},sk);
+  const flow=(d,sw)=>el('path',{d,class:'flow',fill:'none',stroke:'var(--glow)','stroke-width':sw,'stroke-linecap':'round','stroke-dasharray':'.1 26'},sk);
+  flow(`M${w0-(nr?3:26)} ${y0+gr*.5}H${x2}L${x3} ${mid}H${xe}`,nr?5:7);flow(`M${w0-(nr?3:26)} ${(g1+yb)/2}H${x1}A${R+c/2} ${R+c/2} 0 0 1 ${m1} ${yb+R}V${end-6}`,nr?5:7);
+  const lab=(x,y,n,v,a='middle')=>{el('text',{x,y,'text-anchor':a,'font-size':nr?22:32,style:'font-weight:900'},sk,v);el('text',{x,y:y+(nr?20:26),'text-anchor':a,'font-size':nr?14:18},sk,n)};
+  const p1=v=>num(pc(v),1);
+  const t=(x,y,v,z)=>el('text',{x,y,'font-size':z,style:'fill:#17110e;font-weight:900'},sk,v);t(nr?8:22,y0+50*k-4,'收入',nr?17:28);t(nr?8:22,y0+50*k+(nr?22:36),'100',nr?25:42);
+  lab(m1,end+(nr?24:32),lg?'原料、设备等销售成本':'商品成本',p1(X.cogs));lab(m2,end+(nr?24:32),lg?'销售、管理、研发等费用':'费用',num(pc(X.sell+X.adm+X.rd+X.misc),1));lab(m3+(nr?4:0),end+(nr?24:32),nr?'税':'所得税',p1(X.tax));
+  lab(W,b3+(nr?46:62),'净利润',p1(X.net),'end');
+  const up=(x,s,a='start')=>el('text',{x,y:y0-(nr?10:14),'font-size':nr?14:18,'text-anchor':a},sk,s);up(w0+(nr?4:14),`毛利 ${p1(X.rev-X.cogs)}`);
+  el('text',{x:xo+ot+(nr?6:9),y:y0-(nr?26:30),'font-size':nr?14:16},sk,`利息等其他收入 ${p1(X.oth)}`)});
+const yi=v=>num(v/1e5,2);
+$('#skT').innerHTML=`<thead><tr><th>项目</th><th class="r">金额，亿元</th><th class="r">每 100 元收入</th></tr></thead><tbody>${[['收入',X.rev],['销售成本',-X.cogs],['毛利',X.rev-X.cogs],['其他收入及收益',X.oth],['销售及分销开支',-X.sell],['行政开支',-X.adm],['研发开支',-X.rd],['减值、财务成本等',-X.misc],['税前利润',X.net+X.tax],['所得税',-X.tax],['年内净利润',X.net]].map(([n,v])=>`<tr><td>${n}</td><td class="r">${yi(v)}</td><td class="r">${num(pc(v),1)}</td></tr>`).join('')}</tbody>`;
+
+/* 杜邦拆解：收入、归母净利润、总资产、归母权益 */
+const D=[['贵州茅台','2025 年，亿元',1720.54,823.20,3038.35,2446.38,'靠利润率'],['Costco','2026 财年，亿美元',3032,92.26,890.45,358.03,'靠周转'],['招商银行','2025 年，亿元',3375.32,1501.81,130705.23,12728.75,'靠杠杆'],['蜜雪集团','2025 年，亿元',335.60,58.87,307.94,244.49,'利润率和周转都不低']].map(r=>[r[0],r[1],r[3]/r[2],r[2]/r[4],r[4]/r[5],r[3]/r[5],r[6]]);
+const mx=[2,3,4,5].map(i=>Math.max(...D.map(r=>r[i]))),hi={0:2,1:3,2:4};
+$('#roe').innerHTML=`<thead><tr><th>公司</th><th>净利率</th><th><em>×</em>资产周转率</th><th><em>×</em>杠杆倍数</th><th>＝ ROE</th></tr></thead><tbody>${D.map((r,j)=>`<tr><th scope="row">${r[0]}<span>${r[1]}，${r[6]}</span></th>${[[2,'净利率',num(r[2]*100,1)+'%'],[3,'周转率',num(r[3],2)+' 次'],[4,'杠杆',num(r[4],2)+' 倍'],[5,'ROE',num(r[5]*100,1)+'%']].map(([i,l,t])=>`<td data-l="${l}"><b>${t}</b><i class="${hi[j]===i?'top':''}" style="width:${Math.max(1.5,r[i]/mx[i-2]*100)}%"></i></td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+</script>
+<script>
+// 股票：一级与二级市场、现金流折现、订单簿撮合
+{
+const {$,$$,el,set,txt,halo,clamp,to,num,loop,sized,canvas,axes,line,slide,seg,rate,keep,calm,showTip,hideTip}=E;
+/* 谁拿到了钱 */
+const ip=$('#ipS');let md=0,q=null,lv=.2;
+sized(ip,W=>{const nr=W<460,H=nr?176:204,bw=nr?W*.235:W*.23,bh=nr?96:118,y=nr?22:30,gx=(W-3*bw)/2;canvas(ip,W,H);const X=i=>i*(bw+gx),pw=nr?9:13,L=[];
+  const lane=(a,b,yy,goods,lab,on)=>{const d=`M${a} ${yy}H${b}`,g=el('g',{},ip);if(goods)el('path',{d,stroke:'var(--sea)','stroke-width':2},g);else{el('path',{d,stroke:'var(--ink)','stroke-width':pw+5},g);el('path',{d,stroke:'var(--bg)','stroke-width':pw},g);el('path',{d,stroke:'var(--fire)','stroke-width':pw*.62,class:'fl'},g)}
+    const f=el('path',goods?{d,stroke:'var(--sea)','stroke-width':pw*.85,'stroke-dasharray':`${pw*.85} ${pw}`}:{d,stroke:'var(--glow)','stroke-width':pw*.34,'stroke-linecap':'round','stroke-dasharray':`.1 ${pw*1.6}`},g),k=Math.sign(b-a),z=pw*.75;el('path',{d:`M${b-k*(z*2+4)} ${yy-z}L${b-k*4} ${yy}L${b-k*(z*2+4)} ${yy+z}Z`,fill:goods?'var(--sea)':'var(--ink)'},g);
+    el('text',{x:(a+b)/2,y:yy-pw-(nr?3:5),'text-anchor':'middle','font-size':nr?15:17},g,lab);L.push([g,f,on,goods?pw*1.85:pw*1.6+.1])};
+  const ym=y+bh/2-(nr?22:26),ys=y+bh/2+(nr?32:38);lane(X(1),X(0)+bw,ym,0,'钱',0);lane(X(0)+bw,X(1),ys,1,'新股',0);lane(X(2),X(1)+bw,ym,0,'钱',1);lane(X(1)+bw,X(2),ys,1,'旧股',1);
+  const cl=el('clipPath',{id:'ipc'},el('defs',{},ip));el('rect',{x:0,y,width:bw,height:bh,rx:12},cl);const fl=el('rect',{x:0,width:bw,height:bh,fill:'var(--fire)','clip-path':'url(#ipc)'},ip);
+  ['公司','投资者甲','投资者乙'].forEach((n,i)=>{el('rect',{x:X(i),y,width:bw,height:bh,rx:12,fill:'none',stroke:'var(--ink)','stroke-width':3},ip);el('text',{x:X(i)+bw/2,y:y+(nr?28:36),'text-anchor':'middle','font-size':nr?(i?15:18):22,style:'font-weight:900'},ip,n)});
+  q={L,fl,y,bh,ph:0,t:el('text',{x:bw/2,y:y+bh+(nr?24:28),'text-anchor':'middle','font-size':nr?15:18},ip,'')}});
+const IP=['公司新发行一批股票，投资者甲付钱认购，钱真的进了公司账户，可以拿去开店、买设备。首次公开发行叫 IPO，这个环节叫一级市场。','投资者乙从甲手里买走旧股票，钱从乙流到甲，公司账上一分没变。你在交易软件里看到的几乎全是这种交易，这个环节叫二级市场。'];
+const pickI=seg('ipM',v=>{md=+v;txt($('#ipSay'),IP[md])});pickI(0);
+loop(ip,dt=>{if(!q)return;lv=to(lv,md?.2:.6,1.1,dt);if(!calm)q.ph+=dt*34;for(const[g,f,on,p]of q.L){const a=on===md;g.setAttribute('opacity',a?1:.22);if(a)f.setAttribute('stroke-dashoffset',-(q.ph%p))}set(q.fl,{y:q.y+q.bh*(1-lv)});txt(q.t,md?'公司现金不变':'公司现金增加')});
+
+/* 估值 */
+let rf=3,ep=5,gr=10,V=31.5,news=0,note='',noteT=0,dg=null;const dc=$('#dcS');
+const val=(a,b,c)=>{const r=(a+b)/100,h=.02;let v=0,x=1,v10=0;const S=[];for(let t=1;t<=30;t++){x*=1+(t<=10?c/100:h);const d=x/Math.pow(1+r,t);S.push([x,d]);v+=d;if(t===10)v10=v}const tail=x*(1+h)/(r-h)/Math.pow(1+r,30);return{v:v+tail,S,tail,far:(v+tail-v10)/(v+tail)}};
+function calc(){const o=val(rf,ep,gr),b=val(3,ep,gr);V=o.v;txt($('#dcV'),V.toFixed(1));txt($('#dcPe'),V.toFixed(1));
+  note=rf===3?`总价值里有 ${Math.round(o.far*100)}% 来自第 10 年以后。增长越快的公司，越多价值在远方，对利率也就越敏感。把利率往右拉看看。`:`利率从 3% 变到 ${rf}%，公司的利润一分没变，估值却从 ${b.v.toFixed(1)} 元变成 ${V.toFixed(1)} 元，${V<b.v?'少':'多'}了 ${Math.round(Math.abs(V/b.v-1)*100)}%。这就是${V<b.v?'加息压低':'降息抬高'}股价的主要通道。`;txt($('#dcSay'),note);drawD(o)}
+function drawD(o){const W=dc.clientWidth;if(!W)return;const H=280,l=34,r=W-20,t=26,b=H-34,mx=Math.max(1,...o.S.map(a=>a[0])),y1=[1.5,2,4,6,10,15].find(v=>v>=mx)||20;canvas(dc,W,H);const{X,Y}=axes(dc,{l,r,t,b,x0:.4,x1:30.6,y0:0,y1,yt:[0,y1/2,y1],xt:[1,10,20,30],fx:v=>v+' 年后',fy:v=>num(v,v%1?1:0)});
+  el('text',{x:0,y:14,'font-size':15,style:'fill:var(--mute)'},dc,'每股现金，元');const bw=(r-l)/30.2;
+  o.S.forEach(([,d],i)=>el('rect',{x:X(i+1)-bw/2+1,y:Y(d),width:bw-2,height:b-Y(d),rx:Math.min(3,bw/4),fill:'var(--fire)'},dc));
+  el('path',{d:o.S.map((a,i)=>(i?'L':'M')+X(i+1).toFixed(1)+' '+Y(a[0]).toFixed(1)).join(''),fill:'none',stroke:'var(--ink)','stroke-width':3,'stroke-linejoin':'round'},dc);
+  el('text',{x:W,y:14,'text-anchor':'end','font-size':15},dc,`30 年以后还值 ${o.tail.toFixed(1)} 元`);
+  const h=el('rect',{x:l,y:0,width:r-l,height:H,fill:'transparent'},dc),mv=e=>{const c=dc.getBoundingClientRect(),i=clamp(Math.round((e.clientX-c.left-l)/(r-l)*30.2+.4),1,30),a=o.S[i-1];showTip(c.left+X(i),e.clientY,`${i} 年后`,[['#fff',`当年到手 ${a[0].toFixed(2)} 元`],['#fb5426',`折到今天 ${a[1].toFixed(2)} 元`]])};h.addEventListener('pointermove',mv);h.addEventListener('pointerdown',mv);h.addEventListener('pointerleave',hideTip)}
+const R=$('#dcR');R.addEventListener('input',()=>rate.set(+R.value,'dcf'));
+rate.on(v=>{rf=v;R.value=v;E.paint(R);txt($('#dcRo'),v.toFixed(v*4%2?2:1)+'%');calc()});
+const se=slide('dcE',v=>{ep=v;txt($('#dcEo'),v.toFixed(v*4%2?2:1)+'%');calc()}),sg=slide('dcG',v=>{gr=v;txt($('#dcGo'),num(v)+'%');calc()});
+rf=rate.v;E.paint(R);sized(dc,()=>drawD(val(rf,ep,gr)));
+
+/* 订单簿：价格用 0.1 元为一档的整数 */
+let hit=0,B=[],A=[],last=315,ser=[],an=[],acc=0,o=null;const nm=()=>(Math.random()+Math.random()+Math.random()-1.5)/.5,fair=()=>V*(1+news)*10;
+const ins=(L,p,q,dir)=>{let i=0;while(i<L.length&&(dir>0?L[i].p>=p:L[i].p<=p))i++;L.splice(i,0,{p,q})};
+const order=(dir,p,q)=>{const L=dir>0?A:B;while(q>0&&L.length&&(dir>0?L[0].p<=p:L[0].p>=p)){const k=Math.min(q,L[0].q);L[0].q-=k;q-=k;last=L[0].p;if(L[0].q<=0)L.shift()}if(q>0&&p>0&&p<1e8)ins(dir>0?B:A,p,q,dir)};
+const tickB=()=>{const f0=fair(),f=f0*(1-hit);hit*=.95;for(let k=0;k<2;k++){const dir=Math.random()<.5?1:-1,me=f*(1+nm()*.0085);order(dir,Math.max(1,Math.round(me*(1-dir*Math.abs(nm())*.007))),1+Math.random()*9|0)}
+  for(const L of[B,A]){for(let k=0;k<4;k++){const i=Math.random()*L.length|0;if(L[i]&&Math.abs(L[i].p/f-1)>.03)L.splice(i,1)}if(L.length>46)L.splice(Math.random()*L.length|0,1)}
+  ser.push(last/10);an.push(f0/10);if(ser.length>180){ser.shift();an.shift()}};
+last=Math.round(V*10);for(let i=0;i<340;i++)tickB();
+const ob=$('#obS');
+sized(ob,W=>{const n=6,hT=190,rh=27,H=hT+34+n*rh;canvas(ob,W,H);const cw=W<420?50:60;
+  o={W,hT,ax:el('g',{},ob),v:el('path',{fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-dasharray':'6 5'},ob),p:el('path',{fill:'none',stroke:'var(--fire)','stroke-width':3.5,'stroke-linejoin':'round'},ob),d:el('circle',{r:6,fill:'var(--fire)',stroke:'var(--bg)','stroke-width':2},ob),tv:el('text',{'font-size':15,x:W,'text-anchor':'end',style:halo},ob,''),cw,R:[]};
+  el('text',{x:W/2-cw-8,y:hT+22,'text-anchor':'end','font-size':15,style:'fill:var(--mute)'},ob,'买单数量');el('text',{x:W/2+cw+8,y:hT+22,'font-size':15,style:'fill:var(--mute)'},ob,'卖单数量');
+  for(let i=0;i<n;i++){const y=hT+34+i*rh;o.R.push([el('rect',{y,height:rh-4,rx:3,fill:'var(--fire)'},ob),el('text',{x:W/2-7,y:y+17,'text-anchor':'end','font-size':17},ob,''),el('text',{x:W/2+7,y:y+17,'font-size':17},ob,''),el('rect',{y,height:rh-4,rx:3,fill:'var(--sea)'},ob)])}drawB()});
+const lvls=L=>{const m=[];for(const x of L){const z=m.at(-1);if(z&&z[0]===x.p)z[1]+=x.q;else if(m.length<6)m.push([x.p,x.q]);else break}return m};
+function drawB(){txt($('#obP'),(last/10).toFixed(1));if(!o)return;const{W,hT,cw}=o,all=[...ser,...an],lo=Math.min(...all),hi=Math.max(...all),c=(lo+hi)/2,hr=Math.max((hi-lo)*.62,c*.018),Y=v=>hT/2+10-(v-c)/hr*(hT/2-22),X=i=>i/179*(W-14);
+  o.p.setAttribute('d',line(ser,X,Y));o.v.setAttribute('d',line(an,X,Y));set(o.d,{cx:X(ser.length-1),cy:Y(ser.at(-1))});/* 标签躲开最近一段走势：上方放得下就放上方，否则放下方，缓慢移动不跳 */
+  const nr=[...ser.slice(-Math.ceil(ser.length*84/o.W)),an.at(-1)].map(Y),up=Math.min(...nr)-11,ty=up>16?up:Math.min(Math.max(...nr)+24,hT-4);o.ty=o.ty==null?ty:o.ty+(ty-o.ty)*.12;o.tv.setAttribute('y',o.ty.toFixed(1));txt(o.tv,'估值 '+an.at(-1).toFixed(1));
+  const b=lvls(B),a=lvls(A),mx=Math.max(20,...b.map(x=>x[1]),...a.map(x=>x[1])),m=W/2-cw-6;o.R.forEach(([r1,t1,t2,r2],i)=>{const x=b[i],y=a[i],w1=x?x[1]/mx*m:0,w2=y?y[1]/mx*m:0;set(r1,{x:W/2-cw-w1,width:w1});set(r2,{x:W/2+cw,width:w2});txt(t1,x?(x[0]/10).toFixed(1):'');txt(t2,y?(y[0]/10).toFixed(1):'')})}
+const ON={good:'利好消息让大家对未来利润的估计变高，买单把价格抬上去。公司今天的现金一分没变，变的是预期。',badn:'利空消息压低了预期，卖单一层层吃掉买单，价格往下走。',dump:'一张大卖单瞬间吃光了近处的买单，其他人也先往后退，价格被砸出一个坑。估值没变，几秒后有人来捡便宜，价格又弹回来。'};
+$('#obB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.a;if(k==='good')news=clamp(news+.09,-.3,.3);if(k==='badn')news=clamp(news-.09,-.3,.3);if(k==='dump')order(-1,1,Math.round(B.reduce((s,x)=>s+x.q,0)*.8));if(k==='dump'){A=A.filter(x=>x.p>1);hit=.08}txt($('#dcSay'),ON[k]);noteT=9;if(calm){for(let i=0;i<120;i++)tickB();drawB()}});
+loop(ob,dt=>{if(calm)return;news*=Math.exp(-dt*.03);if(noteT>0&&(noteT-=dt)<=0)txt($('#dcSay'),note);acc+=dt*16;let c=0;while(acc>1){acc--;tickB();c=1}if(c)drawB()});
+rate.on(()=>{if(calm){for(let i=0;i<220;i++)tickB();drawB()}});
+calc();
+keep.stock={get:()=>({ep,gr,md}),set(d){se.set(d.ep);sg.set(d.gr);pickI(d.md)}};
+}
+</script>
+<script>
+// 自测与状态恢复
+{
+const {$,$$,txt,keep,rate}=E;
+const Q=[
+['公司的股价涨了，公司账上的钱也跟着变多。',0,'日常交易是投资者之间换手，钱不经过公司，只有发行新股时公司才收到钱。股价高的好处是间接的：以后增发、用股票发奖金会更划算。','stock'],
+['一家公司的利润是正的，就不会倒闭。',0,'倒闭的直接原因是到期的钱付不出来。赊账卖货时利润先到、现金后到，中间那段时间就可能断粮。','company'],
+['银行主要是把别人存进来的钱转手借出去。',0,'放贷的那一刻会新记一笔存款，钱是这时产生的。存款对银行仍然重要，因为它要应付提款和转账。','bank'],
+['比特币总量固定，所以它的价格会更稳定。',0,'恰好相反。供应不能响应需求，需求的每一次变化都只能由价格来承担。','bitcoin'],
+['其他条件不变，加息会压低股票的估值。',1,'折现率变高，未来的利润折到今天就变少，离现在越远的利润缩水越多。','stock'],
+['GDP 增长 5%，说明全国的财富总量增加了 5%。',0,'GDP 是流量，只数这一年新做出来的东西。财富是存量，还取决于折旧、房价、股价和债务。','macro']],an=Array(Q.length).fill(null),ul=$('#quiz');
+ul.innerHTML=Q.map((q,i)=>`<li><strong>${q[0]}</strong><div class="row"><button class="btn" data-i="${i}" data-v="1">对</button><button class="btn" data-i="${i}" data-v="0">错</button></div><p hidden></p></li>`).join('');
+const show=()=>{$$('li',ul).forEach((li,i)=>{const p=$('p',li),v=an[i];for(const b of $$('button',li))b.setAttribute('aria-pressed',v!==null&&+b.dataset.v===v);p.hidden=v===null;if(v!==null){const a=document.createElement('a');a.href='#'+Q[i][3];a.textContent='回去看这一节';const b=document.createElement('b');b.textContent=(v===Q[i][1]?'答对了。':'答错了。')+(Q[i][1]?'这句是对的。':'这句是错的。');p.replaceChildren(b,Q[i][2],a)}});
+  const n=an.filter(v=>v!==null).length,k=an.filter((v,i)=>v===Q[i][1]).length;if(n)txt($('#qzS'),n<Q.length?`已答 ${n} 题，对了 ${k} 题。`:k===Q.length?'六题全对。你已经能把货币、公司和股票串成一台机器了。':`答完了，六题对了 ${k} 题。答错的题下面有链接，可以直接跳回那一节。`)};
+ul.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;an[b.dataset.i]=+b.dataset.v;show()});
+keep.quiz={get:()=>an,set(d){d.forEach((v,i)=>an[i]=v);show()}};
+keep.rate={get:()=>rate.v,set:v=>rate.set(v,'valve')};
+// 页面更新后恢复读者调过的参数
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>Object.fromEntries(Object.entries(keep).map(([k,v])=>[k,v.get()])));
+hot?.ready?.(d=>{for(const k of['rate',...Object.keys(keep).filter(k=>k!=='rate')])if(d&&d[k]!=null)try{keep[k].set(d[k])}catch(e){console.error(e)}});
+}
+</script>
+</body>
+</html>
